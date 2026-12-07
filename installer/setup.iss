@@ -1,14 +1,16 @@
 ; Gaming Performance Installer Script for Inno Setup
 ; Compile with: ISCC.exe installer/setup.iss
+; Version can be overridden: ISCC.exe /DMyAppVersion="1.0.0" installer/setup.iss
 
 #define MyAppName "Gaming Performance"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "Gaming Performance Team"
-#define MyAppURL "https://github.com/gaming-performance/gaming-performance"
+#define MyAppURL "https://github.com/aetheris23/gaming--performance"
 #define MyAppExeName "gaming-performance-service.exe"
+#define MyAppId "{{GAMING-PERFORMANCE-APP-ID}"
 
 [Setup]
-AppId={{GAMING-PERFORMANCE-APP-ID}
+AppId={#MyAppId}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}

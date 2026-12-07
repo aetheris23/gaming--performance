@@ -198,7 +198,8 @@ if (Test-Path $innoSetupPath) {
         $installerName = "GamingPerformance-$Version-Setup.exe"
         $installerPath = Join-Path $OutputDir $installerName
 
-        & $innoSetupPath /Q /O$OutputDir /F$installerName $issPath
+        # Pass version as define to Inno Setup
+        & $innoSetupPath /Q /O$OutputDir /F$installerName /DMyAppVersion=$Version $issPath
         if ($LASTEXITCODE -eq 0) {
             Write-Host "Created: $installerPath" -ForegroundColor Green
         } else {
