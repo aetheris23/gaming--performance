@@ -1,12 +1,10 @@
 //! Network optimization engine.
 
-mod engine;
 mod ping;
 mod packet_loss;
 mod jitter;
 mod qos;
 
-pub use engine::NetworkEngine;
 pub use ping::PingMonitor;
 pub use packet_loss::PacketLossMonitor;
 pub use jitter::JitterMonitor;

@@ -71,7 +71,7 @@ crossbeam = "0.8"
 dashmap = "5.5"
 directx-math = "0.1"
 dxgi = "0.1"
-d3d11 = "0.1"
+d3d11 = "0.3"
 d3d12 = "0.1"
 cpal = { version = "0.15", features = ["jack", "asio"] }
 rubato = "0.14"
