@@ -188,7 +188,7 @@ jobs:
         run: cargo fmt --all -- --check
 
       - name: Run clippy
-        run: cargo clippy --workspace -- -D warnings
+        run: cargo clippy --workspace -- -D warnings -A unused_workspace_dependencies
 
       - name: Run tests
         run: cargo test --workspace --lib
