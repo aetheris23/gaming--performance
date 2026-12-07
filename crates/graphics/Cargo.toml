@@ -15,7 +15,7 @@ gaming_performance_frame_generation = { path = "../frame_generation" }
 gaming_performance_hardware_detection = { path = "../hardware_detection" }
 gaming_performance_resource_manager = { path = "../resource_manager" }
 windows = { workspace = true }
-directx-math = { workspace = true }
+directx_math = { workspace = true }
 dxgi = { workspace = true }
 d3d11 = { workspace = true }
 tokio = { workspace = true }

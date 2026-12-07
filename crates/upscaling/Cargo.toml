@@ -10,7 +10,7 @@ gaming_performance_core = { path = "../core" }
 gaming_performance_logging = { path = "../logging" }
 gaming_performance_hardware_detection = { path = "../hardware_detection" }
 windows = { workspace = true }
-directx-math = { workspace = true }
+directx_math = { workspace = true }
 d3d11 = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }
