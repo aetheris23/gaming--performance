@@ -53,9 +53,24 @@ jobs:
             ${{ runner.os }}-cargo-
 
       # ==================== INNO SETUP ====================
-      - name: Install Inno Setup
+      - name: Verify Inno Setup
         run: |
-          choco install innosetup -y --version 6.2.2
+          $innoPaths = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "${env:ProgramFiles}\Inno Setup 6\ISCC.exe"
+          )
+          $found = $false
+          foreach ($p in $innoPaths) {
+            if (Test-Path $p) {
+              Write-Host "Found Inno Setup at: $p"
+              $found = $true
+              break
+            }
+          }
+          if (-not $found) {
+            Write-Host "Inno Setup not found, installing via Chocolatey..."
+            choco install innosetup -y --allow-downgrade
+          }
         shell: pwsh
 
       # ==================== VERSION ====================

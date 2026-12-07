@@ -95,15 +95,3 @@ strip = true
 
 [profile.dev]
 debug = true
-
-[[bin]]
-name = "gaming-performance-service"
-path = "crates/service/src/main.rs"
-
-[[bin]]
-name = "gaming-performance-agent"
-path = "crates/agent/src/main.rs"
-
-[[bin]]
-name = "gaming-performance-installer"
-path = "installer/src/main.rs"
