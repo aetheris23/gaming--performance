@@ -3,15 +3,13 @@
 //! This crate detects CPU, GPU, memory, and other hardware capabilities
 //! to enable adaptive optimization based on available hardware.
 
-mod cpu;
-mod gpu;
-mod memory;
-mod system;
-
-pub use cpu::*;
-pub use gpu::*;
-pub use memory::*;
-pub use system::*;
+pub use crate::{
+    detect_cpu, detect_gpus, detect_gpus_dxgi, detect_gpus_wmi, detect_memory,
+    detect_vendor_from_name, find_primary_gpu, get_os_version, detect_laptop,
+    detect_thermal_throttling, detect_cpu_features,
+    HardwareDetector, HardwareFeature, HardwareInfo, CpuInfo, GpuInfo, MemoryInfo, GpuVendor,
+    global_detector, get_hardware_info, supports_feature,
+};
 
 use std::sync::Arc;
 use std::time::Duration;

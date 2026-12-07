@@ -1,10 +1,8 @@
 //! Game capture backends.
 
-mod backend;
 mod wgc;
 mod dxgi;
 
-pub use backend::CaptureBackend;
 pub use wgc::WindowsGraphicsCapture;
 pub use dxgi::DxgiDesktopDuplication;
 

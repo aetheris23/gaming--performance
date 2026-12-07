@@ -1,11 +1,9 @@
 //! Audio enhancement engine.
 
-mod engine;
 mod voice_clarity;
 mod footstep_enhancement;
 mod noise_reduction;
 
-pub use engine::AudioEngine;
 pub use voice_clarity::VoiceClarityProcessor;
 pub use footstep_enhancement::FootstepEnhancer;
 pub use noise_reduction::NoiseReducer;
