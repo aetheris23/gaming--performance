@@ -1,0 +1,24 @@
+[package]
+name = "gaming_performance_graphics"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+
+[dependencies]
+gaming_performance_core = { path = "../core" }
+gaming_performance_logging = { path = "../logging" }
+gaming_performance_capture = { path = "../capture" }
+gaming_performance_upscaling = { path = "../upscaling" }
+gaming_performance_sharpening = { path = "../sharpening" }
+gaming_performance_frame_generation = { path = "../frame_generation" }
+gaming_performance_hardware_detection = { path = "../hardware_detection" }
+gaming_performance_resource_manager = { path = "../resource_manager" }
+windows = { workspace = true }
+directx-math = { workspace = true }
+dxgi = { workspace = true }
+d3d11 = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+parking_lot = { workspace = true }

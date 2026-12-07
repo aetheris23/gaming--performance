@@ -1,0 +1,18 @@
+[package]
+name = "gaming_performance_game_detection"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+
+[dependencies]
+gaming_performance_core = { path = "../core" }
+gaming_performance_logging = { path = "../logging" }
+gaming_performance_hardware_detection = { path = "../hardware_detection" }
+windows = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+serde = { workspace = true }
+sysinfo = { workspace = true }
+once_cell = { workspace = true }

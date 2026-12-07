@@ -1,0 +1,14 @@
+[package]
+name = "gaming_performance_core"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+
+[dependencies]
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+windows = { workspace = true }
+once_cell = { workspace = true }
+parking_lot = { workspace = true }

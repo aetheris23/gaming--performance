@@ -1,0 +1,18 @@
+[package]
+name = "gaming_performance_frame_generation"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+
+[dependencies]
+gaming_performance_core = { path = "../core" }
+gaming_performance_logging = { path = "../logging" }
+gaming_performance_hardware_detection = { path = "../hardware_detection" }
+windows = { workspace = true }
+d3d11 = { workspace = true }
+directx-math = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+parking_lot = { workspace = true }

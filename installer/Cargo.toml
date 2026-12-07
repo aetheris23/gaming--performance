@@ -1,0 +1,17 @@
+[package]
+name = "gaming-performance-installer"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+
+[dependencies]
+gaming_performance_core = { path = "../crates/core" }
+gaming_performance_logging = { path = "../crates/logging" }
+gaming_performance_config = { path = "../crates/config" }
+gaming_performance_service = { path = "../crates/service" }
+windows = { workspace = true }
+dirs = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }

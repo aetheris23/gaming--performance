@@ -1,0 +1,91 @@
+# Gaming Performance Default Configuration
+# This file is embedded in the binary and used as fallback defaults.
+
+[service]
+name = "GamingPerformanceService"
+display_name = "Gaming Performance Service"
+description = "Background gaming optimization service"
+auto_start = true
+
+[agent]
+auto_start = true
+detection_interval_ms = 1000
+metrics_interval_ms = 5000
+max_recovery_attempts = 3
+
+[graphics.capture]
+preferred_backend = "WindowsGraphicsCapture"
+fallback_backends = ["DxgiDesktopDuplication"]
+target_fps = 144
+max_capture_latency_ms = 16
+enable_gpu_sharing = true
+
+[graphics.upscaling]
+enabled = true
+preferred_algorithm = "Auto"
+target_scale_factor = 1.5
+quality_mode = "Balanced"
+enable_sharpening = true
+
+[graphics.sharpening]
+enabled = true
+intensity = 0.5
+adaptive = true
+
+[graphics.frame_generation]
+enabled = true
+min_input_fps = 30
+max_gpu_usage_percent = 80
+target_latency_ms = 16
+adaptive_quality = true
+
+[graphics.frame_pacing]
+enabled = true
+target_frame_time_ms = 16.67
+max_frame_queue_size = 3
+
+[audio]
+enabled = true
+processing_latency_ms = 10
+
+[audio.voice_clarity]
+enabled = true
+enhancement_strength = 0.5
+noise_gate_threshold_db = -40.0
+
+[audio.footstep_enhancement]
+enabled = true
+frequency_range_hz = [200.0, 2000.0]
+gain_db = 6.0
+
+[audio.noise_reduction]
+enabled = true
+reduction_strength = 0.3
+preserve_spatial = true
+
+[network]
+enabled = true
+ping_interval_ms = 5000
+packet_loss_threshold_percent = 1.0
+jitter_threshold_ms = 30.0
+enable_qos = false
+
+[system_optimizer]
+enabled = true
+cpu_monitoring = true
+memory_management = true
+gpu_monitoring = true
+thermal_awareness = true
+adaptive_resource_allocation = true
+idle_cpu_threshold_percent = 5.0
+idle_memory_threshold_mb = 100
+idle_gpu_threshold_percent = 2.0
+
+[logging]
+level = "info"
+file_enabled = true
+file_path = null
+max_file_size_mb = 10
+max_files = 5
+console_enabled = false
+json_format = true
