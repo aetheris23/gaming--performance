@@ -56,7 +56,7 @@ Write-Host "Rust Version: $rustVersion" -ForegroundColor Gray
 
 # Build the project
 Write-Host "`nBuilding project..." -ForegroundColor Yellow
-$buildArgs = @("build", "--workspace", "--configuration", $Configuration.ToLower())
+$buildArgs = @("build", "--workspace")
 if ($Configuration -eq "Release") {
     $buildArgs += "--release"
 }
@@ -71,7 +71,7 @@ Write-Host "Build successful!" -ForegroundColor Green
 # Run tests if requested
 if ($RunTests) {
     Write-Host "`nRunning tests..." -ForegroundColor Yellow
-    $testArgs = @("test", "--workspace", "--configuration", $Configuration.ToLower())
+    $testArgs = @("test", "--workspace")
     if ($Configuration -eq "Release") {
         $testArgs += "--release"
     }
