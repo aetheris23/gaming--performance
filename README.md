@@ -1,0 +1,229 @@
+# Gaming Performance
+
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
+![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+> **Install Once. Run Silently. Optimize Automatically. Play Normally.**
+
+A lightweight, automatic Windows gaming optimizer built entirely with PowerShell. Runs silently in the background, detects running games, and applies safe system optimizations without requiring any manual configuration.
+
+## Features
+
+### Core Capabilities
+- **Automatic Game Detection** - Detects games from Steam, Epic Games, Riot, Microsoft Store, emulators, and more
+- **System Monitoring** - Real-time CPU, RAM, and GPU monitoring (where supported)
+- **Safe Optimization** - Reduces background activity without terminating critical processes
+- **Adaptive Resource Management** - Adjusts behavior based on system load
+- **Background Operation** - Runs automatically at Windows startup via Task Scheduler
+- **Logging & Recovery** - Comprehensive logging with automatic error recovery
+
+### Design Principles
+- **No GUI** - Completely headless, runs silently
+- **No Manual Config** - Works out of the box
+- **Safety First** - Never terminates critical Windows processes
+- **Lightweight** - Targets <1% CPU and <80MB RAM in idle mode
+- **Pure PowerShell** - No external dependencies, no compiled code
+
+## Requirements
+
+- Windows 10 / Windows 11 (64-bit)
+- PowerShell 5.1 or PowerShell 7.x
+- Administrator rights for installation
+
+## Installation
+
+### Option 1: EXE Installer (Recommended)
+1. Download the latest `GamingPerformance-Setup.exe` from [Releases](https://github.com/gaming-performance/gaming-performance/releases)
+2. Run the installer as Administrator
+3. Follow the setup wizard
+
+### Option 2: Manual Installation
+```powershell
+# Download and extract the ZIP release
+# Then run as Administrator:
+PowerShell -ExecutionPolicy Bypass -File ".\scripts\install.ps1"
+```
+
+## Usage
+
+After installation, Gaming Performance runs automatically:
+
+1. **Windows Starts** → Application launches silently
+2. **Game Detected** → Gaming Mode activates
+3. **Optimizations Applied** → Background activity reduced
+4. **Game Closed** → Returns to Idle Mode
+
+### Manual Commands
+```powershell
+# Run manually (for testing)
+GamingPerformance.ps1 run
+
+# Run self-tests
+GamingPerformance.ps1 test
+
+# Check status
+GamingPerformance.ps1 status
+
+# Uninstall
+GamingPerformance.ps1 uninstall
+```
+
+## How It Works
+
+### Game Detection
+Monitors Windows processes and identifies games by:
+- Known process names (Steam, Epic, Riot, etc.)
+- Memory usage thresholds
+- Window title analysis
+- Visible window detection
+
+### Gaming Mode Optimizations
+When a game is detected:
+- Reduces monitoring frequency for non-critical metrics
+- Performs safe memory cleanup (own process only)
+- Optionally suppresses Windows notifications (Focus Assist)
+- **Never** changes process priorities, CPU affinity, or terminates processes
+
+### Adaptive Management
+Automatically adjusts behavior:
+- **High CPU** (>85%) → Reduces optimizer activity
+- **High RAM** (>90%) → Cleans internal resources
+- **High GPU** (>95%) → Pauses non-essential monitoring
+
+### Idle Mode
+When no games are running:
+- Minimal monitoring (30-120 second intervals)
+- No gaming optimizations
+- Automatic resource cleanup
+
+## Configuration
+
+Default configuration is in `config/default.json`. User overrides are stored in `%APPDATA%\GamingPerformance\config.json`.
+
+Key settings:
+```json
+{
+  "gameDetection": {
+    "checkIntervalSeconds": 5,
+    "knownGameProcesses": ["steam.exe", "epicgameslauncher.exe", ...]
+  },
+  "monitoring": {
+    "cpuCheckIntervalSeconds": 2,
+    "enableGpuMonitoring": true
+  },
+  "optimization": {
+    "gamingMode": {
+      "suppressNotifications": true
+    }
+  }
+}
+```
+
+## Building from Source
+
+```powershell
+# Run build script (requires Inno Setup for EXE installer)
+.\scripts\build.ps1
+```
+
+Outputs to `dist/`:
+- `GamingPerformance-{version}-windows-x64.zip`
+- `GamingPerformance-{version}-windows-x64-setup.exe` (if Inno Setup installed)
+
+## Testing
+
+```powershell
+# Run all tests
+GamingPerformance.ps1 test
+
+# Run with Pester directly
+Invoke-Pester .\tests\ -Verbose
+```
+
+## Project Structure
+
+```
+gaming-performance/
+├── GamingPerformance.ps1      # Main entry point
+├── README.md
+├── LICENSE
+├── config/
+│   └── default.json           # Default configuration
+├── src/
+│   ├── Core/
+│   │   └── Core.psm1          # Core engine
+│   ├── Config/
+│   │   └── Config.psm1        # Configuration management
+│   ├── GameDetection/
+│   │   └── GameDetection.psm1 # Game detection logic
+│   ├── Logging/
+│   │   └── Logger.psm1        # Logging system
+│   ├── Monitoring/
+│   │   └── SystemMonitor.psm1 # System metrics
+│   └── Optimization/
+│       └── Optimizer.psm1     # Safe optimizations
+├── installer/
+│   └── setup.iss              # Inno Setup script
+├── scripts/
+│   ├── install.ps1            # Installation script
+│   ├── uninstall.ps1          # Uninstallation script
+│   └── build.ps1              # Build script
+└── tests/
+    ├── Core.Tests.ps1
+    ├── GameDetection.Tests.ps1
+    ├── Monitoring.Tests.ps1
+    └── Optimization.Tests.ps1
+```
+
+## Safety & Security
+
+Gaming Performance **never**:
+- Injects DLLs or modifies game memory
+- Terminates critical Windows processes
+- Changes process priorities or CPU affinity
+- Modifies registry aggressively
+- Downloads additional executables
+- Requires kernel drivers
+- Bypasses anti-cheat systems
+
+## Performance Targets (Idle Mode)
+
+| Metric | Target |
+|--------|--------|
+| CPU Usage | ≤1% average |
+| RAM Usage | ≤80 MB |
+| GPU Usage | Near 0% |
+| Background Activity | Minimal |
+
+Measured on: Intel Core i3-7020U, Intel HD Graphics 620, 16GB RAM, Windows 10/11 64-bit
+
+## Uninstallation
+
+Run as Administrator:
+```powershell
+GamingPerformance.ps1 uninstall
+```
+
+Or use Windows "Add or Remove Programs".
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Follow the existing code style
+4. Add tests for new functionality
+5. Submit a pull request
+
+## License
+
+MIT License - see [LICENSE](LICENSE) for details.
+
+## Disclaimer
+
+This software is provided "as is" without warranty. While designed to be safe, use at your own risk. The authors are not responsible for any system instability or data loss.
+
+---
+
+**Core Principle:** Install Once. Run Silently. Optimize Automatically. Play Normally.

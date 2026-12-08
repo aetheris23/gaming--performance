@@ -1,0 +1,157 @@
+{
+  "application": {
+    "name": "Gaming Performance",
+    "version": "1.0.0",
+    "author": "Gaming Performance Team",
+    "description": "Automatic Windows Gaming Optimizer"
+  },
+  "gameDetection": {
+    "enabled": true,
+    "checkIntervalSeconds": 5,
+    "idleCheckIntervalSeconds": 30,
+    "knownGameProcesses": [
+      "steam.exe",
+      "epicgameslauncher.exe",
+      "riotclientservices.exe",
+      "battlenet.exe",
+      "origin.exe",
+      "uplay.exe",
+      "goggalaxy.exe",
+      "xboxapp.exe",
+      "gamebar.exe",
+      "msedgewebview2.exe"
+    ],
+    "gameWindowTitles": [
+      "steam",
+      "epic games",
+      "riot",
+      "battle.net",
+      "origin",
+      "uplay",
+      "gog galaxy",
+      "xbox",
+      "game bar"
+    ],
+    "minimumGameMemoryMB": 100,
+    "excludeProcesses": [
+      "explorer.exe",
+      "dwm.exe",
+      "taskmgr.exe",
+      "cmd.exe",
+      "powershell.exe",
+      "pwsh.exe",
+      "code.exe",
+      "devenv.exe",
+      "msedge.exe",
+      "chrome.exe",
+      "firefox.exe"
+    ]
+  },
+  "monitoring": {
+    "enabled": true,
+    "cpuCheckIntervalSeconds": 2,
+    "ramCheckIntervalSeconds": 5,
+    "gpuCheckIntervalSeconds": 10,
+    "idleCpuCheckIntervalSeconds": 30,
+    "idleRamCheckIntervalSeconds": 60,
+    "idleGpuCheckIntervalSeconds": 120,
+    "highCpuThresholdPercent": 80,
+    "highRamThresholdPercent": 85,
+    "highGpuThresholdPercent": 90,
+    "enableGpuMonitoring": true,
+    "gpuMonitoringMethod": "wmi"
+  },
+  "optimization": {
+    "enabled": true,
+    "gamingMode": {
+      "reduceBackgroundMonitoring": true,
+      "lowerProcessPriority": false,
+      "cleanupMemory": true,
+      "suppressNotifications": true
+    },
+    "idleMode": {
+      "minimalMonitoring": true,
+      "releaseResources": true,
+      "restoreNotifications": true
+    },
+    "adaptiveManagement": {
+      "reduceActivityOnHighCpu": true,
+      "cleanupOnHighRam": true,
+      "pauseOnHighGpu": true,
+      "cpuThresholdPercent": 85,
+      "ramThresholdPercent": 90,
+      "gpuThresholdPercent": 95
+    },
+    "safeProcessList": [
+      "spoolsv.exe",
+      "searchindexer.exe",
+      "searchprotocolhost.exe",
+      "searchfilterhost.exe",
+      "wuauclt.exe",
+      "mrt.exe",
+      "discord.exe",
+      "slack.exe",
+      "teams.exe",
+      "telegram.exe",
+      "whatsapp.exe",
+      "spotify.exe",
+      "chrome.exe",
+      "msedge.exe",
+      "firefox.exe",
+      "steamwebhelper.exe",
+      "epicgameslauncher.exe",
+      "battle.net.exe",
+      "origin.exe",
+      "uplay.exe",
+      "goggalaxy.exe"
+    ],
+    "criticalProcessList": [
+      "system",
+      "smss.exe",
+      "csrss.exe",
+      "wininit.exe",
+      "winlogon.exe",
+      "services.exe",
+      "lsass.exe",
+      "svchost.exe",
+      "dwm.exe",
+      "explorer.exe",
+      "taskhost.exe",
+      "taskhostw.exe",
+      "fontdrvhost.exe",
+      "audiodg.exe",
+      "conhost.exe",
+      "runtimebroker.exe",
+      "sihost.exe",
+      "startmenuexperiencehost.exe",
+      "textinputhost.exe",
+      "securityhealthservice.exe",
+      "msmpeng.exe",
+      "nissrv.exe"
+    ]
+  },
+  "logging": {
+    "enabled": true,
+    "logLevel": "Info",
+    "logDirectory": "logs",
+    "maxLogFiles": 10,
+    "maxLogSizeMB": 5,
+    "logToConsole": false,
+    "logToFile": true,
+    "includeTimestamp": true,
+    "includeModule": true
+  },
+  "startup": {
+    "enabled": true,
+    "taskName": "GamingPerformanceStartup",
+    "runAtLogon": true,
+    "runWithHighestPrivileges": false,
+    "delaySeconds": 30
+  },
+  "recovery": {
+    "enabled": true,
+    "maxRestartAttempts": 3,
+    "restartDelaySeconds": 10,
+    "healthCheckIntervalSeconds": 60
+  }
+}
