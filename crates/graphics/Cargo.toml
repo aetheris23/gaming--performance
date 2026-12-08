@@ -17,7 +17,6 @@ gaming_performance_resource_manager = { path = "../resource_manager" }
 windows = { workspace = true }
 directx_math = { workspace = true }
 dxgi = { workspace = true }
-d3d11 = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }
 anyhow = { workspace = true }

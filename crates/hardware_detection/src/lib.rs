@@ -443,7 +443,6 @@ fn detect_memory() -> CoreResult<MemoryInfo> {
 /// Get OS version string.
 fn get_os_version() -> String {
     use windows::Win32::System::SystemInformation::GetVersion;
-    use windows::Win32::Foundation::HRESULT;
 
     // Simplified - would use RtlGetVersion or VersionHelpers in practice
     "Windows 10/11".to_string()
