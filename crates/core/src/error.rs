@@ -1,6 +1,5 @@
 //! Error types for Gaming Performance.
 
-use std::fmt;
 use thiserror::Error;
 use windows::core::Error as WindowsError;
 

@@ -1,10 +1,8 @@
 //! Common utilities for Gaming Performance.
 
-use std::ffi::OsStr;
-use std::os::windows::ffi::OsStrExt;
-use std::path::Path;
+use std::path::PathBuf;
 use std::time::{Duration, Instant};
-use windows::Win32::Foundation::{BOOL, HWND, LPARAM, RECT};
+use windows::Win32::Foundation::{HWND, RECT};
 use windows::Win32::UI::WindowsAndMessaging::{
     GetClientRect, GetWindowRect, GetWindowTextW, GetWindowThreadProcessId, IsWindowVisible,
     IsWindow,
@@ -22,6 +20,12 @@ pub unsafe fn from_wide_string(ptr: *const u16, len: i32) -> String {
     }
     let slice = std::slice::from_raw_parts(ptr, len as usize);
     String::from_utf16_lossy(slice).trim_end_matches('\0').to_string()
+}
+
+/// Convert a UTF-16 buffer to a PathBuf.
+fn wide_buffer_to_path(buffer: &[u16]) -> PathBuf {
+    let s = String::from_utf16_lossy(buffer).trim_end_matches('\0').to_string();
+    std::path::PathBuf::from(s)
 }
 
 /// Get the executable path for a process ID.
@@ -52,7 +56,7 @@ pub fn get_process_executable_path(pid: u32) -> Option<std::path::PathBuf> {
                 let len = GetModuleFileNameExW(process_handle, None, &mut buffer);
                 let _ = windows::Win32::Foundation::CloseHandle(process_handle);
                 if len > 0 {
-                    return Some(Path::new(OsStr::from_encoded_bytes_unchecked(&buffer[..len as usize * 2])).to_path_buf());
+                    return Some(wide_buffer_to_path(&buffer[..len as usize]));
                 }
                 break;
             }
@@ -94,7 +98,7 @@ pub fn get_window_process_id(hwnd: HWND) -> Option<u32> {
 pub fn get_window_rect(hwnd: HWND) -> Option<RECT> {
     unsafe {
         let mut rect = RECT::default();
-        if GetWindowRect(hwnd, &mut rect).as_bool() {
+        if GetWindowRect(hwnd, &mut rect).is_ok() {
             Some(rect)
         } else {
             None
@@ -106,7 +110,7 @@ pub fn get_window_rect(hwnd: HWND) -> Option<RECT> {
 pub fn get_client_rect(hwnd: HWND) -> Option<RECT> {
     unsafe {
         let mut rect = RECT::default();
-        if GetClientRect(hwnd, &mut rect).as_bool() {
+        if GetClientRect(hwnd, &mut rect).is_ok() {
             Some(rect)
         } else {
             None
@@ -116,7 +120,7 @@ pub fn get_client_rect(hwnd: HWND) -> Option<RECT> {
 
 /// Check if a window is visible and valid.
 pub fn is_window_valid(hwnd: HWND) -> bool {
-    unsafe { IsWindow(hwnd).as_bool() && IsWindowVisible(hwnd).as_bool() }
+    unsafe { IsWindow(hwnd).is_ok() && IsWindowVisible(hwnd).is_ok() }
 }
 
 /// Convert RECT to WindowRect.
