@@ -7,9 +7,11 @@ pub use crate::{
     detect_cpu, detect_gpus, detect_gpus_dxgi, detect_gpus_wmi, detect_memory,
     detect_vendor_from_name, find_primary_gpu, get_os_version, detect_laptop,
     detect_thermal_throttling, detect_cpu_features,
-    HardwareDetector, HardwareFeature, HardwareInfo, CpuInfo, GpuInfo, MemoryInfo, GpuVendor,
+    HardwareDetector, HardwareFeature, HardwareInfo,
     global_detector, get_hardware_info, supports_feature,
 };
+// Re-export core hardware types
+pub use gaming_performance_core::types::{CpuInfo, GpuInfo, MemoryInfo, GpuVendor, HardwareInfo};
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -17,7 +19,7 @@ use sysinfo::{System, SystemExt, CpuExt, DiskExt, NetworkExt};
 use tokio::sync::RwLock;
 use tracing::{debug, info, warn};
 
-use gaming_performance_core::{CoreError, CoreResult, types::{HardwareInfo, CpuInfo, GpuInfo, MemoryInfo, GpuVendor}};
+use gaming_performance_core::{CoreError, CoreResult};
 
 /// Hardware detector that caches detection results.
 pub struct HardwareDetector {
@@ -442,8 +444,6 @@ fn detect_memory() -> CoreResult<MemoryInfo> {
 
 /// Get OS version string.
 fn get_os_version() -> String {
-    use windows::Win32::System::SystemInformation::GetVersion;
-
     // Simplified - would use RtlGetVersion or VersionHelpers in practice
     "Windows 10/11".to_string()
 }
