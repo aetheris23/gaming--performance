@@ -390,7 +390,7 @@ async fn detect_gpus_wmi() -> CoreResult<Vec<GpuInfo>> {
 }
 
 /// Detect GPU vendor from name string.
-fn detect_vendor_from_name(name: &str) -> GpuVendor {
+pub fn detect_vendor_from_name(name: &str) -> GpuVendor {
     let name_lower = name.to_lowercase();
     if name_lower.contains("intel") || name_lower.contains("hd graphics") || name_lower.contains("iris") || name_lower.contains("uhd") {
         GpuVendor::Intel
@@ -406,7 +406,7 @@ fn detect_vendor_from_name(name: &str) -> GpuVendor {
 }
 
 /// Find the primary GPU index (prefer dedicated over integrated).
-fn find_primary_gpu(gpus: &[GpuInfo]) -> Option<usize> {
+pub fn find_primary_gpu(gpus: &[GpuInfo]) -> Option<usize> {
     // Prefer dedicated GPU
     for (i, gpu) in gpus.iter().enumerate() {
         if !gpu.is_integrated && gpu.dedicated_memory_mb > 0 {
@@ -443,13 +443,13 @@ fn detect_memory() -> CoreResult<MemoryInfo> {
 }
 
 /// Get OS version string.
-fn get_os_version() -> String {
+pub fn get_os_version() -> String {
     // Simplified - would use RtlGetVersion or VersionHelpers in practice
     "Windows 10/11".to_string()
 }
 
 /// Detect if running on a laptop.
-async fn detect_laptop() -> CoreResult<bool> {
+pub async fn detect_laptop() -> CoreResult<bool> {
     use wmi::WMIConnection;
 
     #[derive(serde::Deserialize)]
