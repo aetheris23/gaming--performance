@@ -212,7 +212,7 @@ function Invoke-GamingModeWork {
 
 function Invoke-HealthCheck {
     $healthCheckInterval = $script:configModule | Get-Config 'recovery.healthCheckIntervalSeconds'
-    $lastHealthCheck = $script:lastHealthCheck ?? $script:startupTime
+    $lastHealthCheck = if ($script:lastHealthCheck) { $script:lastHealthCheck } else { $script:startupTime }
 
     if ((Get-Date) - $lastHealthCheck).TotalSeconds -ge $healthCheckInterval {
         $script:lastHealthCheck = Get-Date

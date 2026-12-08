@@ -117,11 +117,36 @@ if (-not (Test-Path $userConfigPath)) {
 # Create Task Scheduler task for startup
 Write-Host "`nCreating startup task..." -ForegroundColor Yellow
 try {
+    # Create a wrapper script that handles startup delay
+    $wrapperScript = Join-Path $installDir 'scripts\startup-wrapper.ps1'
+    $wrapperContent = @"
+# Gaming Performance Startup Wrapper
+# Waits for system to settle before starting the optimizer
+
+Start-Sleep -Seconds 30
+
+# Start the main application
+`$ErrorActionPreference = 'Stop'
+try {
+    & "$installDir\GamingPerformance.ps1" run
+}
+catch {
+    # Log error to file (EventLog requires registered source)
+    `$errorMsg = "Failed to start Gaming Performance: $($_.Exception.Message)"
+    `$logFile = "$env:APPDATA\GamingPerformance\logs\startup-error.log"
+    `$timestamp = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
+    "`$timestamp ERROR `$errorMsg" | Add-Content -Path `$logFile -Encoding UTF8 -ErrorAction SilentlyContinue
+}
+"@
+    $wrapperContent | Set-Content $wrapperScript -Encoding UTF8
+
     $action = New-ScheduledTaskAction `
         -Execute 'PowerShell.exe' `
-        -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$installDir\GamingPerformance.ps1`" run"
+        -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$wrapperScript`""
 
-    $trigger = New-ScheduledTaskTrigger -AtLogOn -Delay '00:00:30'
+    # Use -RandomDelay for compatibility with Windows PowerShell 5.1
+    # This adds a random delay up to 30 seconds (close to fixed 30s)
+    $trigger = New-ScheduledTaskTrigger -AtLogOn -RandomDelay '00:00:30'
 
     $settings = New-ScheduledTaskSettingsSet `
         -AllowStartIfOnBatteries `

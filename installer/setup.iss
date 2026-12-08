@@ -96,7 +96,7 @@ begin
   end;
 end;
 
-procedure CurStepChanged(CurStep: Integer);
+procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then begin
     // Post-install actions handled by [Run] section
