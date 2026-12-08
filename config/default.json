@@ -7,7 +7,7 @@
   },
   "gameDetection": {
     "enabled": true,
-    "checkIntervalSeconds": 5,
+    "checkIntervalSeconds": 30,
     "idleCheckIntervalSeconds": 30,
     "knownGameProcesses": [
       "steam.exe",
@@ -49,16 +49,16 @@
   },
   "monitoring": {
     "enabled": true,
-    "cpuCheckIntervalSeconds": 2,
-    "ramCheckIntervalSeconds": 5,
-    "gpuCheckIntervalSeconds": 10,
+    "cpuCheckIntervalSeconds": 10,
+    "ramCheckIntervalSeconds": 30,
+    "gpuCheckIntervalSeconds": 60,
     "idleCpuCheckIntervalSeconds": 30,
     "idleRamCheckIntervalSeconds": 60,
     "idleGpuCheckIntervalSeconds": 120,
     "highCpuThresholdPercent": 80,
     "highRamThresholdPercent": 85,
     "highGpuThresholdPercent": 90,
-    "enableGpuMonitoring": true,
+    "enableGpuMonitoring": false,
     "gpuMonitoringMethod": "wmi"
   },
   "optimization": {

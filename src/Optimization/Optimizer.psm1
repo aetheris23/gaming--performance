@@ -114,13 +114,12 @@ function On-GamingModeStarted {
     $script:currentGameProcess = $GameProcess
     $script:loggerModule | Write-Info "Optimizer: Gaming Mode started for $($GameProcess.ProcessName)" -Module 'Optimizer'
 
-    # Suppress notifications if configured
-    if (($script:configModule | Get-Config 'optimization.gamingMode.suppressNotifications') -eq $true) {
-        Suppress-Notifications
-    }
+    # DO NOT suppress notifications - Focus Assist can interfere with game audio
+    # and cause unexpected behavior in some games (e.g., Valorant)
+    # Suppress-Notifications
 
-    # Initial optimization
-    Invoke-GamingOptimization -GameProcess $GameProcess -Metrics ($script:monitoringModule | Get-CurrentMetrics)
+    # Minimal optimization - do NOT perform heavy operations during gaming
+    # Invoke-GamingOptimization -GameProcess $GameProcess -Metrics ($script:monitoringModule | Get-CurrentMetrics)
 }
 
 function On-GamingModeEnded {
@@ -193,20 +192,17 @@ function Invoke-GamingOptimization {
 .PARAMETER Metrics
     Current system metrics.
 #>
-    $script:loggerModule | Write-Debug "Running gaming optimization for $($GameProcess.ProcessName)" -Module 'Optimizer'
-
-    # Reduce background monitoring if configured
-    if (($script:configModule | Get-Config 'optimization.gamingMode.reduceBackgroundMonitoring') -eq $true) {
-        # This is handled by the core adjusting check intervals
-    }
-
-    # Safe memory cleanup if configured
-    if (($script:configModule | Get-Config 'optimization.gamingMode.cleanupMemory') -eq $true) {
-        Invoke-SafeMemoryCleanup
-    }
-
-    # Note: We do NOT change process priorities, CPU affinity, or terminate processes
-    # as per the safety restrictions in the PRD
+    # COMPLETELY DISABLED during gaming to prevent ANY interference
+    # This function is intentionally a no-op during gaming mode.
+    #
+    # Why: Even "safe" operations like memory cleanup (GC.Collect) can cause:
+    # - Stutters/frame drops due to GC pauses
+    # - Audio glitches (crackling, low volume) if audio buffers are affected
+    # - Network jitter if network operations are momentarily blocked
+    # - Input lag from CPU contention
+    #
+    # The optimizer does NOTHING during gaming - it's purely passive.
+    # All monitoring runs at reduced frequency (see Core.psm1 checkInterval)
 }
 
 function Invoke-AdaptiveManagement {
@@ -222,42 +218,16 @@ function Invoke-AdaptiveManagement {
 .PARAMETER Metrics
     Current system metrics.
 #>
-    $now = Get-Date
-
-    # Throttle adaptive checks
-    if ($script:lastAdaptiveCheck -and ($now - $script:lastAdaptiveCheck).TotalSeconds -lt 10) {
-        return
-    }
-
-    $cpuUsage = $Metrics.CpuUsage
-    $ramUsage = $Metrics.RamUsage
-    $gpuUsage = $Metrics.GpuUsage
-
-    $actions = @()
-
-    # High CPU - reduce optimizer activity
-    if ($script:reduceActivityOnHighCpu -and $cpuUsage -ge $script:adaptiveCpuThreshold) {
-        $actions += "High CPU ($cpuUsage%) - reducing optimizer activity"
-        # Core will automatically use idle check intervals
-    }
-
-    # High RAM - cleanup internal resources
-    if ($script:cleanupOnHighRam -and $ramUsage -ge $script:adaptiveRamThreshold) {
-        $actions += "High RAM ($ramUsage%) - cleaning up internal resources"
-        Invoke-SafeMemoryCleanup
-    }
-
-    # High GPU - pause non-essential activities
-    if ($script:pauseOnHighGpu -and $gpuUsage -ge $script:adaptiveGpuThreshold) {
-        $actions += "High GPU ($gpuUsage%) - pausing non-essential activities"
-        # Core will reduce monitoring frequency
-    }
-
-    if ($actions.Count -gt 0) {
-        $script:loggerModule | Write-Info "Adaptive management: $($actions -join '; ')" -Module 'Optimizer'
-    }
-
-    $script:lastAdaptiveCheck = $now
+    # COMPLETELY DISABLED during gaming to prevent ANY interference
+    # This function is intentionally a no-op during gaming mode.
+    #
+    # Why: Adaptive management decisions (even logging them) can cause:
+    # - CPU spikes from evaluation logic
+    # - Memory allocations from string operations
+    # - Potential GC triggers
+    #
+    # The optimizer does NOTHING during gaming - it's purely passive.
+}
 }
 
 function Invoke-SafeMemoryCleanup {

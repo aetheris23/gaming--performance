@@ -87,18 +87,29 @@ Monitors Windows processes and identifies games by:
 - Window title analysis
 - Visible window detection
 
-### Gaming Mode Optimizations
-When a game is detected:
-- Reduces monitoring frequency for non-critical metrics
-- Performs safe memory cleanup (own process only)
-- Optionally suppresses Windows notifications (Focus Assist)
+### Gaming Mode — Passive Monitoring Only
+When a game is detected, the optimizer enters **Gaming Mode** and becomes completely passive:
+
+- **No active optimizations** — No memory cleanup, no process management, no notifications suppression
+- **Reduced monitoring frequency** — CPU: 10s, RAM: 30s, GPU: disabled (configurable)
+- **No adaptive management** — No CPU/RAM/GPU threshold reactions during gaming
+- **No health checks** — No garbage collection or recovery operations
 - **Never** changes process priorities, CPU affinity, or terminates processes
 
-### Adaptive Management
-Automatically adjusts behavior:
-- **High CPU** (>85%) → Reduces optimizer activity
-- **High RAM** (>90%) → Cleans internal resources
-- **High GPU** (>95%) → Pauses non-essential monitoring
+**Why passive?** Even "safe" operations like `GC.Collect()` can cause:
+- Frame drops/stutters (GC pauses)
+- Audio crackling or low volume (audio buffer interference)
+- Network jitter/packet loss (momentary CPU contention)
+- Input lag
+
+The optimizer's only job during gaming is to **watch** — not to **act**.
+
+### Idle Mode
+When no games are running:
+- Minimal monitoring (30-120 second intervals)
+- Safe memory cleanup (own process only, every 5 minutes)
+- No gaming optimizations
+- Health checks and recovery (every 60 seconds)
 
 ### Idle Mode
 When no games are running:
@@ -110,24 +121,29 @@ When no games are running:
 
 Default configuration is in `config/default.json`. User overrides are stored in `%APPDATA%\GamingPerformance\config.json`.
 
-Key settings:
+Key settings (current defaults):
 ```json
 {
   "gameDetection": {
-    "checkIntervalSeconds": 5,
+    "checkIntervalSeconds": 30,
+    "idleCheckIntervalSeconds": 30,
     "knownGameProcesses": ["steam.exe", "epicgameslauncher.exe", ...]
   },
   "monitoring": {
-    "cpuCheckIntervalSeconds": 2,
-    "enableGpuMonitoring": true
+    "cpuCheckIntervalSeconds": 10,
+    "ramCheckIntervalSeconds": 30,
+    "gpuCheckIntervalSeconds": 60,
+    "enableGpuMonitoring": false
   },
   "optimization": {
     "gamingMode": {
-      "suppressNotifications": true
+      "suppressNotifications": false
     }
   }
 }
 ```
+
+**Note:** All optimization functions are no-ops during Gaming Mode. Configuration options for gaming optimizations are kept for future use but currently have no effect.
 
 ## Building from Source
 

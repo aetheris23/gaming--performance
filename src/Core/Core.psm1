@@ -202,15 +202,24 @@ function Invoke-GamingModeWork {
         return
     }
 
-    # Adaptive resource management
-    $metrics = $script:monitoringModule | Get-CurrentMetrics
-    $script:optimizationModule | Invoke-AdaptiveManagement -Metrics $metrics
-
-    # Periodic optimization
-    $script:optimizationModule | Invoke-GamingOptimization -GameProcess $script:detectedGame -Metrics $metrics
+    # NO active optimization during gaming - this prevents:
+    # - GC pauses causing stutters
+    # - Process interference
+    # - Audio/Network issues
+    # - Added CPU overhead from optimizer work
+    #
+    # The optimizer is PASSIVE during gaming - only monitoring runs
+    # $metrics = $script:monitoringModule | Get-CurrentMetrics
+    # $script:optimizationModule | Invoke-AdaptiveManagement -Metrics $metrics
+    # $script:optimizationModule | Invoke-GamingOptimization -GameProcess $script:detectedGame -Metrics $metrics
 }
 
 function Invoke-HealthCheck {
+    # SKIP health check entirely during gaming to prevent any GC/interference
+    if ($script:appState -eq 'Gaming') {
+        return
+    }
+
     $healthCheckInterval = $script:configModule | Get-Config 'recovery.healthCheckIntervalSeconds'
     $lastHealthCheck = if ($script:lastHealthCheck) { $script:lastHealthCheck } else { $script:startupTime }
 
