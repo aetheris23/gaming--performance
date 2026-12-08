@@ -14,3 +14,5 @@ windows = { workspace = true }
 anyhow = { workspace = true }
 tokio = { workspace = true }
 serde = { workspace = true }
+tracing = { workspace = true }
+once_cell = { workspace = true }
