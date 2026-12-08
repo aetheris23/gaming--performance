@@ -4,10 +4,9 @@
 //! with support for file rotation, JSON formatting, and Windows Event Log integration.
 
 use std::path::PathBuf;
-use tracing::level_filters::LevelFilter;
 use tracing_subscriber::{fmt, layer::SubscriberExt, util::SubscriberInitExt, EnvFilter, Layer};
 
-use gaming_performance_core::{CoreError, CoreResult, types::LoggingConfig};
+use gaming_performance_core::{CoreError, CoreResult, error::IntoCoreError, types::LoggingConfig};
 
 /// Initialize the logging system with the given configuration.
 pub fn init_logging(config: &LoggingConfig) -> CoreResult<WorkerGuard> {
