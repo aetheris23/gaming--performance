@@ -15,7 +15,7 @@ pub use gaming_performance_core::types::{CpuInfo, GpuInfo, MemoryInfo, GpuVendor
 
 use std::sync::Arc;
 use std::time::Duration;
-use sysinfo::{System, SystemExt, CpuExt, DiskExt, NetworkExt};
+use sysinfo::System;
 use tokio::sync::RwLock;
 use tracing::{debug, info, warn};
 
@@ -216,7 +216,7 @@ async fn detect_cpu() -> CoreResult<CpuInfo> {
 }
 
 /// Detect CPU instruction set features.
-fn detect_cpu_features() -> (bool, bool, bool, bool, bool) {
+pub fn detect_cpu_features() -> (bool, bool, bool, bool, bool) {
     #[cfg(target_arch = "x86_64")]
     {
         use std::arch::is_x86_feature_detected;
@@ -476,7 +476,7 @@ async fn detect_laptop() -> CoreResult<bool> {
 }
 
 /// Detect thermal throttling.
-async fn detect_thermal_throttling() -> CoreResult<bool> {
+pub async fn detect_thermal_throttling() -> CoreResult<bool> {
     // This would require reading thermal zones or using WMI
     // For now, return false
     Ok(false)
