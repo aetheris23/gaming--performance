@@ -80,7 +80,7 @@ socket2 = "0.5"
 ping = "0.3"
 dns-lookup = "0.5"
 sysinfo = "0.30"
-wmi = { version = "0.6", features = ["async"] }
+wmi = "0.6"
 config = "0.13"
 dirs = "5.0"
 bytes = "1.5"
