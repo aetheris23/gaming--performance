@@ -1,6 +1,7 @@
 //! Common utilities for Gaming Performance.
 
 use std::ffi::OsStr;
+use std::os::windows::ffi::OsStrExt;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 use windows::Win32::Foundation::{BOOL, HWND, RECT};
