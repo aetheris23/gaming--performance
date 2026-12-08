@@ -1,5 +1,5 @@
 ; Gaming Performance - Inno Setup Script
-; Compile with Inno Setup 6+
+; Compile with Inno Setup 7+
 
 #define MyAppName "Gaming Performance"
 #define MyAppVersion "1.0.0"
@@ -15,7 +15,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
-DefaultDirName={pf}\GamingPerformance
+DefaultDirName={autopf}\GamingPerformance
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 LicenseFile=..\LICENSE
@@ -36,7 +36,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "startup"; Description: "Start Gaming Performance automatically at login"; GroupDescription: "{cm:AdditionalIcons}"; Flags: checked
+Name: "startup"; Description: "Start Gaming Performance automatically at login"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
 Source: "..\GamingPerformance.ps1"; DestDir: "{app}"; Flags: ignoreversion
@@ -52,11 +52,11 @@ Name: "{group}\Uninstall Gaming Performance"; Filename: "{uninstallexe}"; Commen
 Name: "{commondesktop}\Gaming Performance"; Filename: "{app}\GamingPerformance.ps1"; Parameters: "run"; WorkingDir: "{app}"; Tasks: desktopicon; IconFilename: "{app}\GamingPerformance.ps1"; Comment: "Run Gaming Performance"
 
 [Run]
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\install.ps1"""; Description: "Configure Gaming Performance startup"; StatusMsg: "Configuring startup..."; Flags: runhidden waituntilterminated
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\install.ps1"""; Description: "Configure Gaming Performance startup"; StatusMsg: "Configuring startup..."; Flags: runhidden waituntilterminated; Tasks: startup
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"
-Type: files; Name: "{commonappdata}\GamingPerformance\*"
+Type: files; Name: "{userappdata}\GamingPerformance\*"
 
 [Registry]
 ; Store install path for reference
@@ -64,6 +64,11 @@ Root: HKLM; Subkey: "Software\GamingPerformance"; ValueType: string; ValueName: 
 Root: HKLM; Subkey: "Software\GamingPerformance"; ValueType: string; ValueName: "Version"; ValueData: "{#MyAppVersion}"; Flags: uninsdeletekey
 
 [Code]
+function IsWin10OrLater: Boolean;
+begin
+  Result := (GetWindowsVersion >= $0A000000); // Windows 10 = 10.0
+end;
+
 function InitializeSetup(): Boolean;
 begin
   // Check Windows version
@@ -96,9 +101,4 @@ begin
   if CurStep = ssPostInstall then begin
     // Post-install actions handled by [Run] section
   end;
-end;
-
-function IsWin10OrLater: Boolean;
-begin
-  Result := (GetWindowsVersion >= $0A000000); // Windows 10 = 10.0
 end;

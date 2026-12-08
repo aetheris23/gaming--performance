@@ -34,17 +34,25 @@ A lightweight, automatic Windows gaming optimizer built entirely with PowerShell
 
 ## Installation
 
-### Option 1: EXE Installer (Recommended)
-1. Download the latest `GamingPerformance-Setup.exe` from [Releases](https://github.com/gaming-performance/gaming-performance/releases)
-2. Run the installer as Administrator
-3. Follow the setup wizard
+### Option 1: ZIP Package (Recommended)
+1. Download the latest `GamingPerformance-{version}-windows-x64.zip` from [Releases](https://github.com/gaming-performance/gaming-performance/releases)
+2. Extract the ZIP to a folder (e.g., `C:\GamingPerformance`)
+3. Run as Administrator:
+   ```powershell
+   PowerShell -ExecutionPolicy Bypass -File ".\scripts\install.ps1"
+   ```
 
-### Option 2: Manual Installation
-```powershell
-# Download and extract the ZIP release
-# Then run as Administrator:
-PowerShell -ExecutionPolicy Bypass -File ".\scripts\install.ps1"
-```
+### Option 2: EXE Installer (Windows only)
+The EXE installer (`GamingPerformance-Setup.exe`) is **not** provided in Releases because it requires Windows to build (Inno Setup is Windows-only).
+
+To create the EXE installer yourself:
+1. Clone this repository on a Windows machine
+2. Install [Inno Setup 7](https://jrsoftware.org/isdl.php)
+3. Run the build script:
+   ```powershell
+   .\scripts\build.ps1
+   ```
+4. Find the installer at `dist\GamingPerformance-{version}-windows-x64-setup.exe`
 
 ## Usage
 

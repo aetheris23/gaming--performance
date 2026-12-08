@@ -100,14 +100,24 @@ catch {
     exit 1
 }
 
-# Check for Inno Setup
-$innoSetupPath = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
-if (-not (Test-Path $innoSetupPath)) {
-    $innoSetupPath = 'C:\Program Files\Inno Setup 6\ISCC.exe'
+# Check for Inno Setup (version 7+)
+$innoSetupPaths = @(
+    'C:\Program Files (x86)\Inno Setup 7\ISCC.exe',
+    'C:\Program Files\Inno Setup 7\ISCC.exe',
+    'C:\Program Files (x86)\Inno Setup 6\ISCC.exe',
+    'C:\Program Files\Inno Setup 6\ISCC.exe'
+)
+
+$innoSetupPath = $null
+foreach ($path in $innoSetupPaths) {
+    if (Test-Path $path) {
+        $innoSetupPath = $path
+        break
+    }
 }
 
 $innoScriptPath = Join-Path $projectDir 'installer\setup.iss'
-if (Test-Path $innoSetupPath -and Test-Path $innoScriptPath) {
+if ($innoSetupPath -and Test-Path $innoScriptPath) {
     Write-Host "`nCreating Inno Setup installer..." -ForegroundColor Yellow
     try {
         # Update version in ISS script
@@ -141,9 +151,14 @@ if (Test-Path $innoSetupPath -and Test-Path $innoScriptPath) {
     }
 }
 else {
-    Write-Host "`nInno Setup not found, skipping EXE installer creation" -ForegroundColor Gray
-    Write-Host "  Install Inno Setup 6 to enable EXE installer creation" -ForegroundColor Gray
-    Write-Host "  Expected at: $innoSetupPath" -ForegroundColor Gray
+    if (-not $innoSetupPath) {
+        Write-Host "`nInno Setup not found, skipping EXE installer creation" -ForegroundColor Gray
+        Write-Host "  Install Inno Setup 7+ on Windows to enable EXE installer creation" -ForegroundColor Gray
+        Write-Host "  Note: EXE installer cannot be built on Linux/macOS" -ForegroundColor Gray
+    }
+    else {
+        Write-Warning "Inno Setup script not found: $innoScriptPath"
+    }
 }
 
 # Generate checksums
