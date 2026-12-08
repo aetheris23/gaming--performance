@@ -1,8 +1,9 @@
 //! Common utilities for Gaming Performance.
 
+use std::ffi::OsStr;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
-use windows::Win32::Foundation::{HWND, RECT};
+use windows::Win32::Foundation::{BOOL, HWND, RECT};
 use windows::Win32::UI::WindowsAndMessaging::{
     GetClientRect, GetWindowRect, GetWindowTextW, GetWindowThreadProcessId, IsWindowVisible,
     IsWindow,
@@ -29,13 +30,12 @@ fn wide_buffer_to_path(buffer: &[u16]) -> PathBuf {
 }
 
 /// Get the executable path for a process ID.
-pub fn get_process_executable_path(pid: u32) -> Option<std::path::PathBuf> {
+pub fn get_process_executable_path(pid: u32) -> Option<PathBuf> {
     use windows::Win32::System::Diagnostics::ToolHelp::{
         CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W, TH32CS_SNAPPROCESS,
     };
     use windows::Win32::System::Threading::OpenProcess;
     use windows::Win32::System::ProcessStatus::GetModuleFileNameExW;
-    use windows::Win32::Foundation::HANDLE;
     use windows::Win32::System::Threading::PROCESS_QUERY_LIMITED_INFORMATION;
 
     unsafe {
@@ -120,7 +120,7 @@ pub fn get_client_rect(hwnd: HWND) -> Option<RECT> {
 
 /// Check if a window is visible and valid.
 pub fn is_window_valid(hwnd: HWND) -> bool {
-    unsafe { IsWindow(hwnd).is_ok() && IsWindowVisible(hwnd).is_ok() }
+    unsafe { IsWindow(hwnd).as_bool() && IsWindowVisible(hwnd).as_bool() }
 }
 
 /// Convert RECT to WindowRect.
