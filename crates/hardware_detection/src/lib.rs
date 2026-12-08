@@ -177,7 +177,7 @@ impl HardwareFeature {
 }
 
 /// Detect CPU information.
-async fn detect_cpu() -> CoreResult<CpuInfo> {
+pub async fn detect_cpu() -> CoreResult<CpuInfo> {
     let mut system = System::new_all();
     system.refresh_cpu_all();
     system.refresh_cpu_specifics(sysinfo::CpuRefreshKind::everything());
@@ -235,7 +235,7 @@ pub fn detect_cpu_features() -> (bool, bool, bool, bool, bool) {
 }
 
 /// Detect GPU information using WMI and DXGI.
-async fn detect_gpus() -> CoreResult<Vec<GpuInfo>> {
+pub async fn detect_gpus() -> CoreResult<Vec<GpuInfo>> {
     let mut gpus = Vec::new();
 
     // Try DXGI first for accurate GPU info
@@ -272,7 +272,7 @@ async fn detect_gpus() -> CoreResult<Vec<GpuInfo>> {
 }
 
 /// Detect GPUs using DXGI.
-async fn detect_gpus_dxgi() -> CoreResult<Vec<GpuInfo>> {
+pub async fn detect_gpus_dxgi() -> CoreResult<Vec<GpuInfo>> {
     use windows::Win32::Graphics::Dxgi::{
         CreateDXGIFactory1, IDXGIFactory1, IDXGIAdapter1, DXGI_ADAPTER_DESC1,
     };
@@ -347,7 +347,7 @@ async fn detect_gpus_dxgi() -> CoreResult<Vec<GpuInfo>> {
 }
 
 /// Detect GPUs using WMI.
-async fn detect_gpus_wmi() -> CoreResult<Vec<GpuInfo>> {
+pub async fn detect_gpus_wmi() -> CoreResult<Vec<GpuInfo>> {
     use wmi::{WMIConnection, WMIDateTime};
     use serde::Deserialize;
 
@@ -430,7 +430,7 @@ pub fn find_primary_gpu(gpus: &[GpuInfo]) -> Option<usize> {
 }
 
 /// Detect memory information.
-fn detect_memory() -> CoreResult<MemoryInfo> {
+pub fn detect_memory() -> CoreResult<MemoryInfo> {
     let mut system = System::new_all();
     system.refresh_memory();
 
