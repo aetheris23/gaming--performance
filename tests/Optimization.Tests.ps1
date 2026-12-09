@@ -118,6 +118,16 @@ Describe "Optimizer Module" {
             Invoke-AdaptiveManagement -Metrics $metrics
             # Should not throw
         }
+
+        It "Should invoke pre-game optimization without errors" {
+            Invoke-PreGameOptimization
+            # Should not throw (may not do anything if already done)
+        }
+
+        It "Should invoke post-game cleanup without errors" {
+            Invoke-PostGameCleanup
+            # Should not throw
+        }
     }
 
     Context "Safety Checks" {

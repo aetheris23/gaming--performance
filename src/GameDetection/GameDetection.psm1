@@ -26,6 +26,9 @@ $script:minimumGameMemoryMB = 100
 $script:lastProcessSnapshot = @{}
 $script:onGameDetectedCallback = $null
 $script:onGameClosedCallback = $null
+$script:onPreGameOptimizationCallback = $null
+$script:preGameOptimizationConfig = $null
+$script:preGameOptimizationTriggered = $false
 $script:initialized = $false
 
 Export-ModuleMember -Function @(
@@ -61,6 +64,7 @@ function Initialize-GameDetection {
         $script:knownGameProcesses = $script:configModule | Get-Config 'gameDetection.knownGameProcesses'
         $script:excludeProcesses = $script:configModule | Get-Config 'gameDetection.excludeProcesses'
         $script:minimumGameMemoryMB = $script:configModule | Get-Config 'gameDetection.minimumGameMemoryMB'
+        $script:preGameOptimizationConfig = $script:configModule | Get-Config 'gameDetection.preGameOptimization'
 
         # Normalize to lowercase for comparison
         $script:knownGameProcesses = $script:knownGameProcesses | ForEach-Object { $_.ToLower() }
@@ -69,6 +73,9 @@ function Initialize-GameDetection {
         $script:loggerModule | Write-Info "Game detection initialized" -Module 'GameDetection'
         $script:loggerModule | Write-Debug "Known game processes: $($script:knownGameProcesses.Count)" -Module 'GameDetection'
         $script:loggerModule | Write-Debug "Excluded processes: $($script:excludeProcesses.Count)" -Module 'GameDetection'
+        if ($script:preGameOptimizationConfig.enabled) {
+            $script:loggerModule | Write-Info "Pre-game optimization enabled for all games" -Module 'GameDetection'
+        }
 
         $script:initialized = $true
     }
@@ -83,7 +90,8 @@ function Initialize-GameDetection {
 function Register-GameDetectionCallbacks {
     param (
         [scriptblock]$OnGameDetected,
-        [scriptblock]$OnGameClosed
+        [scriptblock]$OnGameClosed,
+        [scriptblock]$OnPreGameOptimization
     )
 
 <#
@@ -95,9 +103,13 @@ function Register-GameDetectionCallbacks {
 
 .PARAMETER OnGameClosed
     Scriptblock to invoke when a game closes.
+
+.PARAMETER OnPreGameOptimization
+    Scriptblock to invoke when pre-game optimization should run (e.g., Riot Client detected).
 #>
     $script:onGameDetectedCallback = $OnGameDetected
     $script:onGameClosedCallback = $OnGameClosed
+    $script:onPreGameOptimizationCallback = $OnPreGameOptimization
 }
 
 function Invoke-GameDetection {
@@ -120,6 +132,20 @@ function Invoke-GameDetection {
         $processes = Get-Process -ErrorAction SilentlyContinue
         $currentSnapshot = @{}
 
+        # Track known game launchers and game processes for pre-game optimization
+        $gameLauncherDetected = $false
+        $gameProcessDetected = $false
+
+        # Known launcher processes (subset of knownGameProcesses that are launchers)
+        $launcherProcesses = @(
+            'steam.exe', 'epicgameslauncher.exe', 'riotclientservices.exe',
+            'battlenet.exe', 'origin.exe', 'uplay.exe', 'goggalaxy.exe',
+            'xboxapp.exe', 'gamebar.exe', 'msedgewebview2.exe',
+            'ldplayer.exe', 'dnplayer.exe', 'nox.exe', 'bluestacks.exe',
+            'hd-player.exe', 'memu.exe', 'memuc.exe', 'androidemu.exe',
+            'qemu-system-x86_64.exe', 'genymotion.exe', 'virtualbox.exe', 'vmware.exe'
+        ) | ForEach-Object { $_.ToLower() }
+
         foreach ($proc in $processes) {
             try {
                 $procName = $proc.ProcessName.ToLower()
@@ -131,10 +157,51 @@ function Invoke-GameDetection {
                     StartTime = $proc.StartTime
                     CPU = $proc.TotalProcessorTime
                 }
+
+                # Check for game launcher processes (for pre-game optimization)
+                if ($script:preGameOptimizationConfig.enabled) {
+                    if ($launcherProcesses -contains $procName) {
+                        $gameLauncherDetected = $true
+                    }
+                    # Check if it's a known game process (actual game, not launcher)
+                    elseif ($script:knownGameProcesses -contains $procName) {
+                        $memMB = $proc.WorkingSet64 / 1MB
+                        if ($memMB -ge $script:minimumGameMemoryMB -or ![string]::IsNullOrEmpty($proc.MainWindowTitle)) {
+                            $gameProcessDetected = $true
+                        }
+                    }
+                }
             }
             catch {
                 # Skip processes we can't access
             }
+        }
+
+        # Trigger pre-game optimization when game launcher detected
+        if ($script:preGameOptimizationConfig.enabled -and $script:preGameOptimizationConfig.triggerOnGameLauncher) {
+            if ($gameLauncherDetected -and -not $script:preGameOptimizationTriggered) {
+                $script:loggerModule | Write-Info "Game launcher detected - triggering pre-game optimization" -Module 'GameDetection'
+                if ($script:onPreGameOptimizationCallback) {
+                    & $script:onPreGameOptimizationCallback @{ Reason = 'GameLauncherDetected' }
+                }
+                $script:preGameOptimizationTriggered = $true
+            }
+        }
+
+        # Trigger pre-game optimization when actual game process detected
+        if ($script:preGameOptimizationConfig.enabled -and $script:preGameOptimizationConfig.triggerOnGameProcess) {
+            if ($gameProcessDetected -and -not $script:preGameOptimizationTriggered) {
+                $script:loggerModule | Write-Info "Game process detected - triggering pre-game optimization" -Module 'GameDetection'
+                if ($script:onPreGameOptimizationCallback) {
+                    & $script:onPreGameOptimizationCallback @{ Reason = 'GameProcessDetected' }
+                }
+                $script:preGameOptimizationTriggered = $true
+            }
+        }
+
+        # Reset trigger when no game launcher or game process is running
+        if (-not $gameLauncherDetected -and -not $gameProcessDetected) {
+            $script:preGameOptimizationTriggered = $false
         }
 
         # Detect new game processes
@@ -163,7 +230,7 @@ function Invoke-GameDetection {
             $hasGameWindow = $false
             if ($proc.MainWindowTitle) {
                 $titleLower = $proc.MainWindowTitle.ToLower()
-                $gameKeywords = @('game', 'play', 'steam', 'epic', 'riot', 'battle.net', 'origin', 'uplay', 'gog', 'xbox')
+                $gameKeywords = @('game', 'play', 'steam', 'epic', 'riot', 'valorant', 'battle.net', 'origin', 'uplay', 'gog', 'xbox', 'pcsx2', 'rpcs3', 'dolphin', 'citra', 'ryujinx', 'yuzu', 'ppsspp', 'retroarch', 'ldplayer', 'nox', 'bluestacks', 'memu', 'genymotion')
                 foreach ($keyword in $gameKeywords) {
                     if ($titleLower -like "*$keyword*") {
                         $hasGameWindow = $true

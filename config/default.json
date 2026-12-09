@@ -13,24 +13,71 @@
       "steam.exe",
       "epicgameslauncher.exe",
       "riotclientservices.exe",
+      "valorant.exe",
+      "valorant-win64-shipping.exe",
       "battlenet.exe",
       "origin.exe",
       "uplay.exe",
       "goggalaxy.exe",
       "xboxapp.exe",
       "gamebar.exe",
-      "msedgewebview2.exe"
+      "msedgewebview2.exe",
+      "pcsx2.exe",
+      "pcsx2-qt.exe",
+      "rpcs3.exe",
+      "dolphin.exe",
+      "citra.exe",
+      "ryujinx.exe",
+      "yuzu.exe",
+      "ppsspp.exe",
+      "ppssppwindows.exe",
+      "melonds.exe",
+      "desmume.exe",
+      "mupen64plus.exe",
+      "project64.exe",
+      "retroarch.exe",
+      "ldplayer.exe",
+      "dnplayer.exe",
+      "nox.exe",
+      "noxvmhandle.exe",
+      "bluestacks.exe",
+      "hd-player.exe",
+      "memu.exe",
+      "memuc.exe",
+      "androidemu.exe",
+      "qemu-system-x86_64.exe",
+      "genymotion.exe",
+      "virtualbox.exe",
+      "vmware.exe"
     ],
     "gameWindowTitles": [
       "steam",
       "epic games",
       "riot",
+      "valorant",
       "battle.net",
       "origin",
       "uplay",
       "gog galaxy",
       "xbox",
-      "game bar"
+      "game bar",
+      "pcsx2",
+      "rpcs3",
+      "dolphin",
+      "citra",
+      "ryujinx",
+      "yuzu",
+      "ppsspp",
+      "melonds",
+      "desmume",
+      "mupen64",
+      "project64",
+      "retroarch",
+      "ldplayer",
+      "nox",
+      "bluestacks",
+      "memu",
+      "genymotion"
     ],
     "minimumGameMemoryMB": 100,
     "excludeProcesses": [
@@ -45,7 +92,18 @@
       "msedge.exe",
       "chrome.exe",
       "firefox.exe"
-    ]
+    ],
+    "preGameOptimization": {
+      "enabled": true,
+      "triggerOnGameLauncher": true,
+      "triggerOnGameProcess": true,
+      "aggressiveMemoryCleanup": true,
+      "enableGameMode": true,
+      "setHighPerformancePowerPlan": true,
+      "disableGameBar": true,
+      "disableDVR": true,
+      "cleanStandbyMemory": true
+    }
   },
   "monitoring": {
     "enabled": true,
@@ -63,11 +121,24 @@
   },
   "optimization": {
     "enabled": true,
+    "preGameOptimization": {
+      "enabled": true,
+      "triggerOnRiotClient": true,
+      "triggerOnValorantDetected": true,
+      "cleanupStandbyMemory": true,
+      "setHighPerformancePowerPlan": true,
+      "enableWindowsGameMode": true,
+      "disableGameBar": true,
+      "disableDVR": true,
+      "reduceBackgroundApps": true,
+      "prioritizeForegroundApps": true,
+      "applyGpuScheduling": true
+    },
     "gamingMode": {
       "reduceBackgroundMonitoring": true,
       "lowerProcessPriority": false,
-      "cleanupMemory": true,
-      "suppressNotifications": true
+      "cleanupMemory": false,
+      "suppressNotifications": false
     },
     "idleMode": {
       "minimalMonitoring": true,
@@ -81,6 +152,18 @@
       "cpuThresholdPercent": 85,
       "ramThresholdPercent": 90,
       "gpuThresholdPercent": 95
+    },
+    "powerManagement": {
+      "preferredPowerPlan": "High Performance",
+      "fallbackPowerPlan": "Balanced",
+      "restoreOnExit": true
+    },
+    "windowsFeatures": {
+      "gameModeEnabled": true,
+      "gameBarEnabled": false,
+      "dvrEnabled": false,
+      "gpuSchedulingEnabled": true,
+      "focusAssistEnabled": false
     },
     "safeProcessList": [
       "spoolsv.exe",

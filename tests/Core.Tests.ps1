@@ -114,6 +114,12 @@ Describe "Core Module" {
             $detected | Should -BeNullOrEmpty
         }
 
+        It "Should handle pre-game optimization trigger" {
+            $optInfo = @{ Reason = 'RiotClientDetected' }
+            Register-PreGameOptimization $optInfo
+            # Should not throw
+        }
+
         AfterAll {
             Stop-Core
         }

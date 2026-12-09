@@ -44,7 +44,8 @@ Export-ModuleMember -Function @(
     'Request-Shutdown',
     'Get-Uptime',
     'Register-GameDetected',
-    'Register-GameClosed'
+    'Register-GameClosed',
+    'Register-PreGameOptimization'
 )
 
 function Initialize-Core {
@@ -91,7 +92,10 @@ function Initialize-Core {
         $script:optimizationModule | Initialize-Optimizer
 
         # Register event callbacks
-        $script:gameDetectionModule | Register-GameDetectionCallbacks -OnGameDetected { Register-GameDetected $args[0] } -OnGameClosed { Register-GameClosed }
+        $script:gameDetectionModule | Register-GameDetectionCallbacks `
+            -OnGameDetected { Register-GameDetected $args[0] } `
+            -OnGameClosed { Register-GameClosed } `
+            -OnPreGameOptimization { Register-PreGameOptimization $args[0] }
 
         $script:modulesLoaded = $true
         $script:appState = 'Idle'
@@ -316,6 +320,26 @@ function Register-GameClosed {
     $script:detectedGame = $null
 
     $script:loggerModule | Write-Info "Idle Mode activated" -Module 'Core'
+}
+
+function Register-PreGameOptimization {
+    param (
+        [Parameter(Mandatory=$true)]
+        [hashtable]$OptimizationInfo
+    )
+
+<#
+.SYNOPSIS
+    Handles pre-game optimization trigger (e.g., Riot Client detected).
+
+.PARAMETER OptimizationInfo
+    Hashtable containing optimization trigger reason.
+#>
+    $reason = $OptimizationInfo.Reason
+    $script:loggerModule | Write-Info "Pre-game optimization triggered: $reason" -Module 'Core'
+
+    # Run pre-game optimization
+    $script:optimizationModule | Invoke-PreGameOptimization
 }
 
 function Handle-CriticalError {

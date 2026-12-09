@@ -100,6 +100,48 @@ Describe "GameDetection Module" {
         }
     }
 
+    Context "Pre-Game Optimization Config" {
+        It "Should have preGameOptimization config" {
+            $preGameConfig = Get-Variable -Scope Script -Name 'preGameOptimizationConfig' -ValueOnly
+            $preGameConfig | Should -Not -BeNullOrEmpty
+            $preGameConfig.enabled | Should -BeTrue
+        }
+    }
+
+    Context "Emulator and Launcher Processes" {
+        It "Should include PS2 emulator (PCSX2)" {
+            $known = Get-Variable -Scope Script -Name 'knownGameProcesses' -ValueOnly
+            $known | Should -Contain 'pcsx2.exe'
+            $known | Should -Contain 'pcsx2-qt.exe'
+        }
+
+        It "Should include other console emulators" {
+            $known = Get-Variable -Scope Script -Name 'knownGameProcesses' -ValueOnly
+            $known | Should -Contain 'rpcs3.exe'
+            $known | Should -Contain 'dolphin.exe'
+            $known | Should -Contain 'citra.exe'
+            $known | Should -Contain 'ryujinx.exe'
+            $known | Should -Contain 'yuzu.exe'
+            $known | Should -Contain 'ppsspp.exe'
+            $known | Should -Contain 'retroarch.exe'
+        }
+
+        It "Should include Android emulators" {
+            $known = Get-Variable -Scope Script -Name 'knownGameProcesses' -ValueOnly
+            $known | Should -Contain 'ldplayer.exe'
+            $known | Should -Contain 'nox.exe'
+            $known | Should -Contain 'bluestacks.exe'
+            $known | Should -Contain 'memu.exe'
+            $known | Should -Contain 'genymotion.exe'
+        }
+
+        It "Should include VM/Virtualization" {
+            $known = Get-Variable -Scope Script -Name 'knownGameProcesses' -ValueOnly
+            $known | Should -Contain 'virtualbox.exe'
+            $known | Should -Contain 'vmware.exe'
+        }
+    }
+
     AfterAll {
         Cleanup-GameDetection
     }
