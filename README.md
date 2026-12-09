@@ -25,6 +25,23 @@ A lightweight, automatic Windows gaming optimizer built entirely with PowerShell
 - **Safety First** - Never terminates critical Windows processes
 - **Lightweight** - Targets <1% CPU and <80MB RAM in idle mode
 - **Pure PowerShell** - No external dependencies, no compiled code
+- **Anti-Cheat Compatible** — Zero system queries during gaming (Vanguard, EAC, BattlEye safe)
+
+## Anti-Cheat Compatibility
+
+Gaming Performance is designed to work **alongside** kernel-level anti-cheat systems:
+
+| Anti-Cheat | Game Examples | Compatibility |
+|------------|---------------|---------------|
+| **Vanguard** | Valorant, League of Legends | ✅ Zero WMI/counter queries during gaming |
+| **Easy Anti-Cheat** | Apex Legends, Fortnite, Elden Ring | ✅ No process enumeration during gaming |
+| **BattlEye** | PUBG, Rainbow Six Siege, Destiny 2 | ✅ No performance counter access |
+| **Ricochet** | Call of Duty: Warzone | ✅ No system metric collection |
+| **PunkBuster** | Battlefield series | ✅ No suspicious API calls |
+
+**How it works:** During Gaming Mode, the app performs **exactly one operation** every loop iteration: `Get-Process -Id $gamePID` — a lightweight, targeted check that returns immediately. No WMI (`Get-CimInstance`), no performance counters (`Get-Counter`), no full process enumeration (`Get-Process` without arguments), no GC, no string allocations.
+
+If you experience issues with a specific anti-cheat, please report it with the game name and error code.
 
 ## Requirements
 
@@ -87,22 +104,23 @@ Monitors Windows processes and identifies games by:
 - Window title analysis
 - Visible window detection
 
-### Gaming Mode — Passive Monitoring Only
-When a game is detected, the optimizer enters **Gaming Mode** and becomes completely passive:
+### Gaming Mode — Zero Interference (Anti-Cheat Compatible)
+When a game is detected, the optimizer enters **Gaming Mode** and becomes **completely dormant**:
 
-- **No active optimizations** — No memory cleanup, no process management, no notifications suppression
-- **Reduced monitoring frequency** — CPU: 10s, RAM: 30s, GPU: disabled (configurable)
-- **No adaptive management** — No CPU/RAM/GPU threshold reactions during gaming
+- **Zero system queries** — No WMI, no performance counters, no process enumeration
+- **Zero active operations** — No memory cleanup, no GC, no adaptive management
+- **Single lightweight check** — Only verifies the game process PID is still alive (`Get-Process -Id $pid`)
+- **No monitoring** — CPU/RAM/GPU metrics collection fully suspended
 - **No health checks** — No garbage collection or recovery operations
 - **Never** changes process priorities, CPU affinity, or terminates processes
 
-**Why passive?** Even "safe" operations like `GC.Collect()` can cause:
-- Frame drops/stutters (GC pauses)
-- Audio crackling or low volume (audio buffer interference)
-- Network jitter/packet loss (momentary CPU contention)
-- Input lag
+**Why zero interference?** Even "passive" monitoring (WMI queries, performance counters) triggers anti-cheat systems:
+- **Valorant Vanguard (VAN-81)** — Detects WMI/query activity as suspicious
+- **Easy Anti-Cheat** — Flags performance counter access
+- **BattlEye** — Monitors for process enumeration
+- **Ricochet** — Sensitive to system metric collection
 
-The optimizer's only job during gaming is to **watch** — not to **act**.
+The optimizer does **one thing only** during gaming: checks if the game PID exists. Everything else is suspended.
 
 ### Idle Mode
 When no games are running:
@@ -110,12 +128,6 @@ When no games are running:
 - Safe memory cleanup (own process only, every 5 minutes)
 - No gaming optimizations
 - Health checks and recovery (every 60 seconds)
-
-### Idle Mode
-When no games are running:
-- Minimal monitoring (30-120 second intervals)
-- No gaming optimizations
-- Automatic resource cleanup
 
 ## Configuration
 

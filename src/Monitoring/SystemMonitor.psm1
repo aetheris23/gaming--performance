@@ -132,15 +132,11 @@ function On-GamingModeStarted {
 #>
     $script:inGamingMode = $true
     $script:currentGameProcess = $GameProcess
-    $script:loggerModule | Write-Info "Monitoring: Gaming Mode started for $($GameProcess.ProcessName)" -Module 'Monitoring'
+    $script:loggerModule | Write-Info "Monitoring: Gaming Mode started for $($GameProcess.ProcessName) - PASSIVE MODE" -Module 'Monitoring'
 
-    # Do an immediate full check
-    Update-CpuMetric
-    Update-RamMetric
-    if ($script:enableGpuMonitoring) {
-        Update-GpuMetric
-    }
-    Update-BackgroundProcessCount
+    # DO NOTHING - No WMI queries, no counters, no process enumeration
+    # This prevents anti-cheat interference (Vanguard VAN-81, etc.)
+    # All monitoring is suspended during gaming
 }
 
 function On-GamingModeEnded {
@@ -186,32 +182,9 @@ function Invoke-GamingMonitoring {
 .SYNOPSIS
     Performs higher-frequency monitoring in Gaming Mode.
 #>
-    $now = Get-Date
-
-    # CPU check
-    if ($null -eq $script:lastCpuCheck -or ($now - $script:lastCpuCheck).TotalSeconds -ge $script:cpuCheckInterval) {
-        Update-CpuMetric
-        $script:lastCpuCheck = $now
-    }
-
-    # RAM check
-    if ($null -eq $script:lastRamCheck -or ($now - $script:lastRamCheck).TotalSeconds -ge $script:ramCheckInterval) {
-        Update-RamMetric
-        $script:lastRamCheck = $now
-    }
-
-    # GPU check
-    if ($script:enableGpuMonitoring -and ($null -eq $script:lastGpuCheck -or ($now - $script:lastGpuCheck).TotalSeconds -ge $script:gpuCheckInterval)) {
-        Update-GpuMetric
-        $script:lastGpuCheck = $now
-    }
-
-    # Background process count (less frequent)
-    if ($now.Second % 10 -eq 0) {
-        Update-BackgroundProcessCount
-    }
-
-    $script:cachedMetrics.Timestamp = $now
+    # DISABLED - No monitoring during gaming to prevent anti-cheat interference
+    # This function is intentionally a no-op during gaming mode.
+    # All WMI queries, performance counters, and process enumeration are suspended.
 }
 
 function Update-CpuMetric {

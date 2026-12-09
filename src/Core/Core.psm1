@@ -193,25 +193,41 @@ function Invoke-IdleModeWork {
 }
 
 function Invoke-GamingModeWork {
-    # Higher frequency monitoring in gaming mode
-    $script:monitoringModule | Invoke-GamingMonitoring
+    # TRULY PASSIVE: Only check if game process is still alive
+    # NO WMI queries, NO performance counters, NO process enumeration
+    # This prevents Vanguard/anti-cheat interference (VAN-81, etc.)
 
-    # Verify game still running
-    if (-not ($script:gameDetectionModule | Test-GameRunning -GameProcess $script:detectedGame)) {
+    # Verify game still running - lightweight PID check only
+    if (-not (Test-GameProcessAlive -PID $script:detectedGame.Id -ProcessName $script:detectedGame.ProcessName)) {
         Register-GameClosed
         return
     }
 
-    # NO active optimization during gaming - this prevents:
-    # - GC pauses causing stutters
-    # - Process interference
-    # - Audio/Network issues
-    # - Added CPU overhead from optimizer work
-    #
-    # The optimizer is PASSIVE during gaming - only monitoring runs
-    # $metrics = $script:monitoringModule | Get-CurrentMetrics
-    # $script:optimizationModule | Invoke-AdaptiveManagement -Metrics $metrics
-    # $script:optimizationModule | Invoke-GamingOptimization -GameProcess $script:detectedGame -Metrics $metrics
+    # That's it. No monitoring, no metrics, no optimization.
+    # The optimizer is completely dormant during gaming.
+}
+
+function Test-GameProcessAlive {
+    param (
+        [Parameter(Mandatory=$true)]
+        [int]$PID,
+
+        [Parameter(Mandatory=$true)]
+        [string]$ProcessName
+    )
+
+    # Lightweight check - only query the specific PID
+    # No full process enumeration, no WMI, no counters
+    try {
+        $proc = Get-Process -Id $PID -ErrorAction SilentlyContinue
+        if ($null -eq $proc) { return $false }
+        if ($proc.ProcessName -ne $ProcessName) { return $false }
+        if ($proc.HasExited) { return $false }
+        return $true
+    }
+    catch {
+        return $false
+    }
 }
 
 function Invoke-HealthCheck {
