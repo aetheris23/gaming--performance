@@ -56,7 +56,7 @@ Name: "{group}\Uninstall Gaming Performance"; Filename: "{uninstallexe}"; Commen
 Name: "{commondesktop}\Gaming Performance"; Filename: "{app}\GamingPerformance.ps1"; Parameters: "run"; WorkingDir: "{app}"; Tasks: desktopicon; IconFilename: "{app}\GamingPerformance.ps1"; Comment: "Run Gaming Performance optimizer"
 
 [Run]
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\install.ps1"""; Description: "Configure Gaming Performance automatic startup"; StatusMsg: "Configuring startup task..."; Flags: runhidden waituntilterminated; Tasks: startup
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\post-install.ps1"""; Description: "Configure Gaming Performance automatic startup"; StatusMsg: "Configuring startup task..."; Flags: runhidden waituntilterminated; Tasks: startup
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"
