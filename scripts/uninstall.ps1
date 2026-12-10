@@ -40,12 +40,14 @@ try {
             Write-Host "  Stopped process PID: $($proc.Id)" -ForegroundColor Green
         }
         catch {
-            Write-Warning "Failed to stop process PID $($proc.Id)"
+            $err = $_
+            Write-Warning "Failed to stop process PID $($proc.Id): $($err.Exception.Message)"
         }
     }
 }
 catch {
-    Write-Warning "Error checking for running processes"
+    $err = $_
+    Write-Warning "Error checking for running processes: $($err.Exception.Message)"
 }
 
 # Remove startup task
@@ -61,7 +63,8 @@ try {
     }
 }
 catch {
-    Write-Warning "Failed to remove startup task: $($_.Exception.Message)"
+    $err = $_
+    Write-Warning "Failed to remove startup task: $($err.Exception.Message)"
 }
 
 # Remove installation directory
@@ -76,7 +79,8 @@ try {
     }
 }
 catch {
-    Write-Warning "Failed to remove installation directory: $($_.Exception.Message)"
+    $err = $_
+    Write-Warning "Failed to remove installation directory: $($err.Exception.Message)"
 }
 
 # Ask about configuration and logs
@@ -105,7 +109,8 @@ if ($removeConfig) {
         }
     }
     catch {
-        Write-Warning "Failed to remove configuration: $($_.Exception.Message)"
+        $err = $_
+        Write-Warning "Failed to remove configuration: $($err.Exception.Message)"
     }
 }
 else {
@@ -128,7 +133,8 @@ try {
     Write-Host "  Temporary files cleaned" -ForegroundColor Green
 }
 catch {
-    Write-Warning "Failed to clean temporary files: $($_.Exception.Message)"
+    $err = $_
+    Write-Warning "Failed to clean temporary files: $($err.Exception.Message)"
 }
 
 Write-Host ""

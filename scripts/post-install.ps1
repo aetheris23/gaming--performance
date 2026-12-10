@@ -42,7 +42,8 @@ try {
     Write-Host "  Directories created" -ForegroundColor Green
 }
 catch {
-    Write-Error "Failed to create directories: $($_.Exception.Message)"
+    $err = $_
+    Write-Error "Failed to create directories: $($err.Exception.Message)"
     exit 1
 }
 
@@ -61,7 +62,8 @@ if (-not (Test-Path $userConfigPath)) {
         }
     }
     catch {
-        Write-Warning "Failed to create user config: $($_.Exception.Message)"
+        $err = $_
+        Write-Warning "Failed to create user config: $($err.Exception.Message)"
     }
 }
 else {
@@ -84,7 +86,8 @@ try {
 }
 catch {
     # Log error to file
-    \$errorMsg = "Failed to start Gaming Performance: \$(\$_.Exception.Message)"
+    \$err = \$_
+    \$errorMsg = "Failed to start Gaming Performance: \$(\$err.Exception.Message)"
     \$logFile = "$env:APPDATA\GamingPerformance\logs\startup-error.log"
     \$timestamp = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
     "\$timestamp ERROR \$errorMsg" | Add-Content -Path \$logFile -Encoding UTF8 -ErrorAction SilentlyContinue
@@ -94,7 +97,8 @@ catch {
     Write-Host "  Startup wrapper created" -ForegroundColor Green
 }
 catch {
-    Write-Error "Failed to create startup wrapper: $($_.Exception.Message)"
+    $err = $_
+    Write-Error "Failed to create startup wrapper: $($err.Exception.Message)"
     exit 1
 }
 
@@ -128,7 +132,8 @@ try {
     Write-Host "  Startup task created: $startupTaskName" -ForegroundColor Green
 }
 catch {
-    Write-Error "Failed to create startup task: $($_.Exception.Message)"
+    $err = $_
+    Write-Error "Failed to create startup task: $($err.Exception.Message)"
     exit 1
 }
 

@@ -11,7 +11,7 @@
 #define MyAppExeName "GamingPerformance.ps1"
 
 [Setup]
-AppId={{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}
+AppId={{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
@@ -32,7 +32,7 @@ ArchitecturesInstallIn64BitMode=x64
 ArchitecturesAllowed=x64
 PrivilegesRequired=admin
 UsePreviousAppDir=no
-UninstallDisplayIcon={app}\GamingPerformance.ps1
+; UninstallDisplayIcon={app}\GamingPerformance.ps1
 UninstallDisplayName={#MyAppName} {#MyAppVersion}
 
 [Languages]
@@ -40,7 +40,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "startup"; Description: "Start Gaming Performance automatically at Windows login"; GroupDescription: "{cm:AdditionalIcons}"; Flags: checked
+Name: "startup"; Description: "Start Gaming Performance automatically at Windows login"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
 Source: "..\GamingPerformance.ps1"; DestDir: "{app}"; Flags: ignoreversion
@@ -56,7 +56,7 @@ Name: "{group}\Uninstall Gaming Performance"; Filename: "{uninstallexe}"; Commen
 Name: "{commondesktop}\Gaming Performance"; Filename: "{app}\GamingPerformance.ps1"; Parameters: "run"; WorkingDir: "{app}"; Tasks: desktopicon; IconFilename: "{app}\GamingPerformance.ps1"; Comment: "Run Gaming Performance optimizer"
 
 [Run]
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\post-install.ps1"""; Description: "Configure Gaming Performance automatic startup"; StatusMsg: "Configuring startup task..."; Flags: runhidden waituntilterminated; Tasks: startup
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\post-install.ps1"""; Description: "Configure Gaming Performance automatic startup"; StatusMsg: "Configuring startup task..."; Flags: shellexec waituntilterminated; Tasks: startup
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"

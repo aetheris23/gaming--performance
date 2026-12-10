@@ -26,7 +26,7 @@ if (Test-Path $configPath) {
         $config = Get-Content $configPath -Raw | ConvertFrom-Json
         $version = $config.application.version
     }
-    catch { }
+    catch { $err = $_ }
 }
 
 Write-Host "===========================================" -ForegroundColor Cyan
@@ -83,7 +83,8 @@ powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%~d
     Write-Host "  Package files prepared" -ForegroundColor Green
 }
 catch {
-    Write-Error "Failed to prepare package: $($_.Exception.Message)"
+    $err = $_
+    Write-Error "Failed to prepare package: $($err.Exception.Message)"
     exit 1
 }
 
@@ -96,7 +97,8 @@ try {
     Write-Host "  Created: $zipPath ($zipSize MB)" -ForegroundColor Green
 }
 catch {
-    Write-Error "Failed to create ZIP: $($_.Exception.Message)"
+    $err = $_
+    Write-Error "Failed to create ZIP: $($err.Exception.Message)"
     exit 1
 }
 
@@ -147,7 +149,8 @@ if ($innoSetupPath -and Test-Path $innoScriptPath) {
         }
     }
     catch {
-        Write-Warning "Inno Setup build failed: $($_.Exception.Message)"
+        $err = $_
+        Write-Warning "Inno Setup build failed: $($err.Exception.Message)"
     }
 }
 else {
@@ -181,7 +184,8 @@ try {
     Write-Host "  Checksums saved to: $checksumFile" -ForegroundColor Green
 }
 catch {
-    Write-Warning "Failed to generate checksums: $($_.Exception.Message)"
+    $err = $_
+    Write-Warning "Failed to generate checksums: $($err.Exception.Message)"
 }
 
 # Summary
