@@ -7,7 +7,7 @@
 
 .NOTES
     Author: Gaming Performance Team
-    Version: 1.0.0
+    Version: 1.1.0
 #>
 
 Set-StrictMode -Version Latest
@@ -20,7 +20,7 @@ $distDir = Join-Path $projectDir 'dist'
 
 # Get version from config
 $configPath = Join-Path $projectDir 'config\default.json'
-$version = '1.0.0'
+$version = '1.1.0'
 if (Test-Path $configPath) {
     try {
         $config = Get-Content $configPath -Raw | ConvertFrom-Json

@@ -8,7 +8,7 @@
 
 .NOTES
     Author: Gaming Performance Team
-    Version: 1.0.0
+    Version: 1.1.0
     Requires: Windows PowerShell 5.1 or PowerShell 7.x
 #>
 
@@ -65,7 +65,7 @@ $command = $Command
 
 function Show-Help {
     @"
-Gaming Performance v1.0.0 - Automatic Windows Gaming Optimizer
+Gaming Performance v1.1.0 - Automatic Windows Gaming Optimizer
 
 USAGE:
     GamingPerformance.ps1 [COMMAND] [OPTIONS]

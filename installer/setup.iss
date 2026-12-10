@@ -2,7 +2,7 @@
 ; Compile with Inno Setup 7+
 
 #define MyAppName "Gaming Performance"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.1.0"
 #define MyAppPublisher "Gaming Performance Team"
 #define MyAppURL "https://github.com/gaming-performance/gaming-performance"
 #define MyAppExeName "GamingPerformance.ps1"
