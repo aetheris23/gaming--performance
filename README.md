@@ -1,6 +1,6 @@
 # Gaming Performance
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -12,12 +12,26 @@ A lightweight, automatic Windows gaming optimizer built entirely with PowerShell
 ## Features
 
 ### Core Capabilities
-- **Automatic Game Detection** - Detects games from Steam, Epic Games, Riot, Microsoft Store, emulators, and more
-- **System Monitoring** - Real-time CPU, RAM, and GPU monitoring (where supported)
-- **Safe Optimization** - Reduces background activity without terminating critical processes
+- **Automatic Game Detection** - Detects games from Steam, Epic Games, Riot, Battle.net, Origin, Uplay, GOG, Xbox, and all major emulators (PCSX2, RPCS3, Dolphin, PPSSPP, RetroArch, LDPlayer, BlueStacks, etc.)
+- **Universal Pre-Game Optimization** - Applies 8 system-level optimizations automatically when any game launcher or game process is detected (before the game starts)
+- **Zero-Interference Gaming Mode** - During gameplay, optimizer becomes completely dormant to maintain anti-cheat compatibility
+- **System Monitoring** - Real-time CPU, RAM, and GPU monitoring (where supported) in Idle Mode
 - **Adaptive Resource Management** - Adjusts behavior based on system load
 - **Background Operation** - Runs automatically at Windows startup via Task Scheduler
 - **Logging & Recovery** - Comprehensive logging with automatic error recovery
+
+### Pre-Game Optimizations (Applied Before Game Launch)
+When any game launcher (Steam, Epic, Riot Client, LDPlayer, etc.) or game process is detected, the optimizer automatically applies:
+1. **Standby Memory Cleanup** - Frees cached RAM for integrated GPU (Intel HD/UHD) via `EmptyWorkingSet` API
+2. **High Performance Power Plan** - Switches to Ultimate/High Performance power plan (prevents CPU downclocking)
+3. **Windows Game Mode** - Enables system-level game prioritization
+4. **Disable Xbox Game Bar** - Removes overlay resource overhead
+5. **Disable Game DVR** - Stops background recording (saves VRAM/RAM)
+6. **Reduce Background Apps** - Lowers priority of safe processes (Discord, Chrome, Spotify, etc.)
+7. **Foreground Priority Boost** - Sets `Win32PrioritySeparation=26` for immediate foreground focus
+8. **GPU Scheduling (HwSchMode)** - Enables hardware-accelerated GPU scheduling (reduces latency)
+
+All optimizations are **reverted automatically** when the game closes.
 
 ### Design Principles
 - **No GUI** - Completely headless, runs silently
@@ -41,7 +55,21 @@ Gaming Performance is designed to work **alongside** kernel-level anti-cheat sys
 
 **How it works:** During Gaming Mode, the app performs **exactly one operation** every loop iteration: `Get-Process -Id $gamePID` — a lightweight, targeted check that returns immediately. No WMI (`Get-CimInstance`), no performance counters (`Get-Counter`), no full process enumeration (`Get-Process` without arguments), no GC, no string allocations.
 
+All pre-game optimizations run **before the game process exists**, making them completely invisible to anti-cheat systems.
+
 If you experience issues with a specific anti-cheat, please report it with the game name and error code.
+
+## Supported Games & Platforms
+
+The optimizer automatically detects and optimizes for:
+
+| Category | Examples |
+|----------|----------|
+| **PC Launchers** | Steam, Epic Games, Riot Client, Battle.net, Origin, Uplay, GOG Galaxy, Xbox App |
+| **Popular Games** | Valorant, CS2, Apex Legends, Fortnite, League of Legends, Dota 2, etc. |
+| **PS2/Console Emulators** | PCSX2, RPCS3 (PS3), Dolphin (Wii/GC), PPSSPP (PSP), RetroArch, Citra (3DS), Ryujinx/Yuzu (Switch) |
+| **Android Emulators** | LDPlayer, BlueStacks, Nox, MuMu, Genymotion, MEmu |
+| **Virtualization** | VirtualBox, VMware, QEMU |
 
 ## Requirements
 
@@ -52,7 +80,7 @@ If you experience issues with a specific anti-cheat, please report it with the g
 ## Installation
 
 ### Option 1: ZIP Package (Recommended)
-1. Download the latest `GamingPerformance-{version}-windows-x64.zip` from [Releases](https://github.com/gaming-performance/gaming-performance/releases)
+1. Download the latest `GamingPerformance-1.1.0-windows-x64.zip` from [Releases](https://github.com/aetheris23/gaming--performance/releases)
 2. Extract the ZIP to a folder (e.g., `C:\GamingPerformance`)
 3. Run as Administrator:
    ```powershell
@@ -60,7 +88,7 @@ If you experience issues with a specific anti-cheat, please report it with the g
    ```
 
 ### Option 2: EXE Installer (Windows only)
-The EXE installer (`GamingPerformance-Setup.exe`) is **not** provided in Releases because it requires Windows to build (Inno Setup is Windows-only).
+The EXE installer (`GamingPerformance-1.1.0-windows-x64-setup.exe`) is **not** provided in Releases because it requires Windows to build (Inno Setup is Windows-only).
 
 To create the EXE installer yourself:
 1. Clone this repository on a Windows machine
@@ -69,24 +97,21 @@ To create the EXE installer yourself:
    ```powershell
    .\scripts\build.ps1
    ```
-4. Find the installer at `dist\GamingPerformance-{version}-windows-x64-setup.exe`
+4. Find the installer at `dist\GamingPerformance-1.1.0-windows-x64-setup.exe`
 
 ## Usage
 
 After installation, Gaming Performance runs automatically:
 
 1. **Windows Starts** → Application launches silently
-2. **Game Detected** → Gaming Mode activates
-3. **Optimizations Applied** → Background activity reduced
-4. **Game Closed** → Returns to Idle Mode
+2. **Game Launcher Detected** (Steam, Epic, LDPlayer, etc.) → Pre-game optimizations applied
+3. **Game Launches** → Gaming Mode activates (zero interference)
+4. **Game Closed** → Post-game cleanup restores settings, returns to Idle Mode
 
 ### Manual Commands
 ```powershell
 # Run manually (for testing)
 GamingPerformance.ps1 run
-
-# Run self-tests
-GamingPerformance.ps1 test
 
 # Check status
 GamingPerformance.ps1 status
@@ -99,63 +124,76 @@ GamingPerformance.ps1 uninstall
 
 ### Game Detection
 Monitors Windows processes and identifies games by:
-- Known process names (Steam, Epic, Riot, etc.)
+- Known process names (50+ launchers, games, emulators)
 - Memory usage thresholds
 - Window title analysis
 - Visible window detection
 
-### Gaming Mode — Zero Interference (Anti-Cheat Compatible)
-When a game is detected, the optimizer enters **Gaming Mode** and becomes **completely dormant**:
+### Pre-Game Optimization Phase
+When a game launcher or game process is detected:
+1. Triggered **once** per session (not on every check)
+2. Applies all 8 system-level optimizations
+3. Stores original settings for restoration
+4. Completes before game executable starts
 
+### Gaming Mode — Zero Interference
+When a game is running:
 - **Zero system queries** — No WMI, no performance counters, no process enumeration
 - **Zero active operations** — No memory cleanup, no GC, no adaptive management
-- **Single lightweight check** — Only verifies the game process PID is still alive (`Get-Process -Id $pid`)
+- **Single lightweight check** — Only verifies the game process PID is still alive
 - **No monitoring** — CPU/RAM/GPU metrics collection fully suspended
-- **No health checks** — No garbage collection or recovery operations
 - **Never** changes process priorities, CPU affinity, or terminates processes
 
-**Why zero interference?** Even "passive" monitoring (WMI queries, performance counters) triggers anti-cheat systems:
-- **Valorant Vanguard (VAN-81)** — Detects WMI/query activity as suspicious
-- **Easy Anti-Cheat** — Flags performance counter access
-- **BattlEye** — Monitors for process enumeration
-- **Ricochet** — Sensitive to system metric collection
-
-The optimizer does **one thing only** during gaming: checks if the game PID exists. Everything else is suspended.
+### Post-Game Cleanup
+When game closes:
+- Restores original power plan
+- Restores Game Mode, Game Bar, DVR, GPU scheduling states
+- Returns to Idle Mode
 
 ### Idle Mode
 When no games are running:
 - Minimal monitoring (30-120 second intervals)
 - Safe memory cleanup (own process only, every 5 minutes)
-- No gaming optimizations
 - Health checks and recovery (every 60 seconds)
 
 ## Configuration
 
 Default configuration is in `config/default.json`. User overrides are stored in `%APPDATA%\GamingPerformance\config.json`.
 
-Key settings (current defaults):
+### Key Settings (v1.1.0 defaults)
 ```json
 {
   "gameDetection": {
     "checkIntervalSeconds": 30,
     "idleCheckIntervalSeconds": 30,
-    "knownGameProcesses": ["steam.exe", "epicgameslauncher.exe", ...]
-  },
-  "monitoring": {
-    "cpuCheckIntervalSeconds": 10,
-    "ramCheckIntervalSeconds": 30,
-    "gpuCheckIntervalSeconds": 60,
-    "enableGpuMonitoring": false
+    "knownGameProcesses": ["steam.exe", "epicgameslauncher.exe", "riotclientservices.exe", "valorant.exe", "pcsx2.exe", "ldplayer.exe", "bluestacks.exe", "..."],
+    "preGameOptimization": {
+      "enabled": true,
+      "triggerOnGameLauncher": true,
+      "triggerOnGameProcess": true,
+      "aggressiveMemoryCleanup": true,
+      "enableGameMode": true,
+      "setHighPerformancePowerPlan": true,
+      "disableGameBar": true,
+      "disableDVR": true,
+      "cleanStandbyMemory": true
+    }
   },
   "optimization": {
-    "gamingMode": {
-      "suppressNotifications": false
+    "preGameOptimization": {
+      "enabled": true,
+      "cleanupStandbyMemory": true,
+      "setHighPerformancePowerPlan": true,
+      "enableWindowsGameMode": true,
+      "disableGameBar": true,
+      "disableDVR": true,
+      "reduceBackgroundApps": true,
+      "prioritizeForegroundApps": true,
+      "applyGpuScheduling": true
     }
   }
 }
 ```
-
-**Note:** All optimization functions are no-ops during Gaming Mode. Configuration options for gaming optimizations are kept for future use but currently have no effect.
 
 ## Building from Source
 
@@ -165,18 +203,8 @@ Key settings (current defaults):
 ```
 
 Outputs to `dist/`:
-- `GamingPerformance-{version}-windows-x64.zip`
-- `GamingPerformance-{version}-windows-x64-setup.exe` (if Inno Setup installed)
-
-## Testing
-
-```powershell
-# Run all tests
-GamingPerformance.ps1 test
-
-# Run with Pester directly
-Invoke-Pester .\tests\ -Verbose
-```
+- `GamingPerformance-1.1.0-windows-x64.zip`
+- `GamingPerformance-1.1.0-windows-x64-setup.exe` (if Inno Setup installed)
 
 ## Project Structure
 
@@ -185,32 +213,30 @@ gaming-performance/
 ├── GamingPerformance.ps1      # Main entry point
 ├── README.md
 ├── LICENSE
+├── AGENTS.md
+├── PRD.md
+├── SKILLS.md
 ├── config/
-│   └── default.json           # Default configuration
-├── src/
-│   ├── Core/
-│   │   └── Core.psm1          # Core engine
-│   ├── Config/
-│   │   └── Config.psm1        # Configuration management
-│   ├── GameDetection/
-│   │   └── GameDetection.psm1 # Game detection logic
-│   ├── Logging/
-│   │   └── Logger.psm1        # Logging system
-│   ├── Monitoring/
-│   │   └── SystemMonitor.psm1 # System metrics
-│   └── Optimization/
-│       └── Optimizer.psm1     # Safe optimizations
+│   └── default.json           # Default configuration (v1.1.0)
 ├── installer/
-│   └── setup.iss              # Inno Setup script
+│   └── setup.iss              # Inno Setup script (v1.1.0)
 ├── scripts/
 │   ├── install.ps1            # Installation script
 │   ├── uninstall.ps1          # Uninstallation script
 │   └── build.ps1              # Build script
-└── tests/
-    ├── Core.Tests.ps1
-    ├── GameDetection.Tests.ps1
-    ├── Monitoring.Tests.ps1
-    └── Optimization.Tests.ps1
+└── src/
+    ├── Core/
+    │   └── Core.psm1          # Core engine + pre-game callback
+    ├── Config/
+    │   └── Config.psm1        # Configuration management
+    ├── GameDetection/
+    │   └── GameDetection.psm1 # Universal game/launcher detection
+    ├── Logging/
+    │   └── Logger.psm1        # Logging system
+    ├── Monitoring/
+    │   └── SystemMonitor.psm1 # System metrics (passive in gaming)
+    └── Optimization/
+        └── Optimizer.psm1     # 8 pre-game optimizations + post-game restore
 ```
 
 ## Safety & Security
@@ -218,11 +244,13 @@ gaming-performance/
 Gaming Performance **never**:
 - Injects DLLs or modifies game memory
 - Terminates critical Windows processes
-- Changes process priorities or CPU affinity
-- Modifies registry aggressively
+- Changes process priorities or CPU affinity of game processes
+- Modifies registry aggressively (only documented Windows settings)
 - Downloads additional executables
 - Requires kernel drivers
 - Bypasses anti-cheat systems
+
+All optimizations use standard Windows APIs and registry keys documented by Microsoft.
 
 ## Performance Targets (Idle Mode)
 
@@ -244,13 +272,18 @@ GamingPerformance.ps1 uninstall
 
 Or use Windows "Add or Remove Programs".
 
+The uninstaller:
+- Stops the running optimizer
+- Removes the startup task
+- Deletes installation files
+- Optionally removes configuration and logs (`%APPDATA%\GamingPerformance`)
+
 ## Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Follow the existing code style
-4. Add tests for new functionality
-5. Submit a pull request
+4. Submit a pull request
 
 ## License
 

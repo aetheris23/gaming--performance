@@ -1,10 +1,13 @@
 ; Gaming Performance - Inno Setup Script
 ; Compile with Inno Setup 7+
+; 
+; This installer deploys Gaming Performance v1.1.0
+; Universal pre-game optimizer for all games (Steam, Epic, Emulators, Android)
 
 #define MyAppName "Gaming Performance"
 #define MyAppVersion "1.1.0"
 #define MyAppPublisher "Gaming Performance Team"
-#define MyAppURL "https://github.com/gaming-performance/gaming-performance"
+#define MyAppURL "https://github.com/aetheris23/gaming--performance"
 #define MyAppExeName "GamingPerformance.ps1"
 
 [Setup]
@@ -20,8 +23,8 @@ DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 LicenseFile=..\LICENSE
 OutputDir=Output
-OutputBaseFilename=GamingPerformance-Setup
-; SetupIconFile=..\assets\icon.ico
+OutputBaseFilename=GamingPerformance-{#MyAppVersion}-windows-x64-setup
+SetupIconFile=..\assets\icon.ico
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
@@ -30,13 +33,15 @@ ArchitecturesAllowed=x64
 PrivilegesRequired=admin
 UsePreviousAppDir=no
 UninstallDisplayIcon={app}\GamingPerformance.ps1
+UninstallDisplayName={#MyAppName} {#MyAppVersion}
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
+Name: "indonesian"; MessagesFile: "compiler:Languages\Indonesian.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "startup"; Description: "Start Gaming Performance automatically at login"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+Name: "startup"; Description: "Start Gaming Performance automatically at Windows login"; GroupDescription: "{cm:AdditionalIcons}"; Flags: checked
 
 [Files]
 Source: "..\GamingPerformance.ps1"; DestDir: "{app}"; Flags: ignoreversion
@@ -47,19 +52,18 @@ Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\Gaming Performance"; Filename: "{app}\GamingPerformance.ps1"; Parameters: "run"; WorkingDir: "{app}"; IconFilename: "{app}\GamingPerformance.ps1"; Comment: "Run Gaming Performance"
+Name: "{group}\Gaming Performance"; Filename: "{app}\GamingPerformance.ps1"; Parameters: "run"; WorkingDir: "{app}"; IconFilename: "{app}\GamingPerformance.ps1"; Comment: "Run Gaming Performance optimizer"
 Name: "{group}\Uninstall Gaming Performance"; Filename: "{uninstallexe}"; Comment: "Uninstall Gaming Performance"
-Name: "{commondesktop}\Gaming Performance"; Filename: "{app}\GamingPerformance.ps1"; Parameters: "run"; WorkingDir: "{app}"; Tasks: desktopicon; IconFilename: "{app}\GamingPerformance.ps1"; Comment: "Run Gaming Performance"
+Name: "{commondesktop}\Gaming Performance"; Filename: "{app}\GamingPerformance.ps1"; Parameters: "run"; WorkingDir: "{app}"; Tasks: desktopicon; IconFilename: "{app}\GamingPerformance.ps1"; Comment: "Run Gaming Performance optimizer"
 
 [Run]
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\install.ps1"""; Description: "Configure Gaming Performance startup"; StatusMsg: "Configuring startup..."; Flags: runhidden waituntilterminated; Tasks: startup
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\install.ps1"""; Description: "Configure Gaming Performance automatic startup"; StatusMsg: "Configuring startup task..."; Flags: runhidden waituntilterminated; Tasks: startup
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"
 Type: files; Name: "{userappdata}\GamingPerformance\*"
 
 [Registry]
-; Store install path for reference
 Root: HKLM; Subkey: "Software\GamingPerformance"; ValueType: string; ValueName: "InstallPath"; ValueData: "{app}"; Flags: uninsdeletekey
 Root: HKLM; Subkey: "Software\GamingPerformance"; ValueType: string; ValueName: "Version"; ValueData: "{#MyAppVersion}"; Flags: uninsdeletekey
 
