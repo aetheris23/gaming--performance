@@ -34,18 +34,6 @@ $script:logLevels = @{
     'Error' = 3
 }
 
-Export-ModuleMember -Function @(
-    'Initialize-Logger',
-    'Write-Log',
-    'Write-Debug',
-    'Write-Info',
-    'Write-Warning',
-    'Write-ErrorLog',
-    'Get-LogPath',
-    'Rotate-Logs',
-    'Set-LogLevel'
-)
-
 function Initialize-Logger {
     param (
         [string]$LogDirectory,
@@ -412,6 +400,18 @@ function Set-LogLevel {
     $script:currentLogLevel = $Level
     Write-Info "Log level changed to: $Level" -Module 'Logger'
 }
+
+Export-ModuleMember -Function @(
+    'Initialize-Logger',
+    'Write-Log',
+    'Write-Debug',
+    'Write-Info',
+    'Write-Warning',
+    'Write-ErrorLog',
+    'Get-LogPath',
+    'Rotate-Logs',
+    'Set-LogLevel'
+)
 
 # Auto-initialize if config module is available
 # But don't force it - let the core module initialize properly

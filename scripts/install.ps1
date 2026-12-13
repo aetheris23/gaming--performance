@@ -8,7 +8,7 @@
 
 .NOTES
     Author: Gaming Performance Team
-    Version: 1.1.0
+    Version: 1.2.0
 #>
 
 #Requires -RunAsAdministrator
@@ -193,7 +193,7 @@ else {
 }
 
 # Check core modules
-$modules = @('Core\Core.psm1', 'GameDetection\GameDetection.psm1', 'Monitoring\SystemMonitor.psm1', 'Optimization\Optimizer.psm1', 'Config\Config.psm1', 'Logging\Logger.psm1')
+$modules = @('Core\Core.psm1', 'Core\ProcessManager.psm1', 'GameDetection\GameDetection.psm1', 'Monitoring\SystemMonitor.psm1', 'Optimization\Optimizer.psm1', 'Network\NetworkOptimizer.psm1', 'Config\Config.psm1', 'Logging\Logger.psm1')
 foreach ($module in $modules) {
     if (Test-Path (Join-Path $installDir 'src' $module)) {
         Write-Host "  [OK] $module" -ForegroundColor Green

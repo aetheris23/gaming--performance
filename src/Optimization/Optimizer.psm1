@@ -68,7 +68,7 @@ function Initialize-Optimizer {
         $script:configModule = Import-Module -Name $configPath -PassThru -Force -ErrorAction Stop
 
         $loggerPath = Join-Path $PSScriptRoot '..\Logging\Logger.psm1'
-        $script:loggerModule = Import-Module -Name $loggerPath -PassThru -Force -ErrorAction Stop
+        Import-Module -Name $loggerPath -Force -ErrorAction Stop
 
         $monitoringPath = Join-Path $PSScriptRoot '..\Monitoring\SystemMonitor.psm1'
         $script:monitoringModule = Import-Module -Name $monitoringPath -PassThru -Force -ErrorAction Stop
@@ -77,25 +77,24 @@ function Initialize-Optimizer {
         $gamingMode = $script:configModule | Get-Config 'optimization.gamingMode'
         $idleMode = $script:configModule | Get-Config 'optimization.idleMode'
         $adaptive = $script:configModule | Get-Config 'optimization.adaptiveManagement'
-        $preGame = $script:configModule | Get-Config 'optimization.preGameOptimization'
-        $gameDetectionPreGame = $script:configModule | Get-Config 'gameDetection.preGameOptimization'
+        $preGame = $script:configModule | Get-Config 'gameDetection.preGameOptimization'
         $powerMgmt = $script:configModule | Get-Config 'optimization.powerManagement'
         $windowsFeatures = $script:configModule | Get-Config 'optimization.windowsFeatures'
         $script:safeProcessList = $script:configModule | Get-Config 'optimization.safeProcessList'
         $script:criticalProcessList = $script:configModule | Get-Config 'optimization.criticalProcessList'
 
-        # Merge pre-game configs (gameDetection takes precedence for trigger settings)
+        # Pre-game config (single source: gameDetection.preGameOptimization)
         $script:preGameConfig = @{
-            enabled = $preGame.enabled -or $gameDetectionPreGame.enabled
-            cleanupStandbyMemory = $preGame.cleanupStandbyMemory -or $gameDetectionPreGame.cleanStandbyMemory
-            setHighPerformancePowerPlan = $preGame.setHighPerformancePowerPlan -or $gameDetectionPreGame.setHighPerformancePowerPlan
-            enableWindowsGameMode = $preGame.enableWindowsGameMode -or $gameDetectionPreGame.enableGameMode
-            disableGameBar = $preGame.disableGameBar -or $gameDetectionPreGame.disableGameBar
-            disableDVR = $preGame.disableDVR -or $gameDetectionPreGame.disableDVR
+            enabled = $preGame.enabled
+            cleanupStandbyMemory = $preGame.cleanupStandbyMemory
+            setHighPerformancePowerPlan = $preGame.setHighPerformancePowerPlan
+            enableWindowsGameMode = $preGame.enableWindowsGameMode
+            disableGameBar = $preGame.disableGameBar
+            disableDVR = $preGame.disableDVR
             reduceBackgroundApps = $preGame.reduceBackgroundApps
             prioritizeForegroundApps = $preGame.prioritizeForegroundApps
             applyGpuScheduling = $preGame.applyGpuScheduling
-            aggressiveMemoryCleanup = $gameDetectionPreGame.aggressiveMemoryCleanup
+            aggressiveMemoryCleanup = $preGame.aggressiveMemoryCleanup
         }
 
         $script:reduceActivityOnHighCpu = $adaptive.reduceActivityOnHighCpu
@@ -109,19 +108,17 @@ function Initialize-Optimizer {
         $script:safeProcessList = $script:safeProcessList | ForEach-Object { $_.ToLower() }
         $script:criticalProcessList = $script:criticalProcessList | ForEach-Object { $_.ToLower() }
 
-        $script:loggerModule | Write-Info "Optimizer initialized" -Module 'Optimizer'
-        $script:loggerModule | Write-Debug "Safe processes: $($script:safeProcessList.Count)" -Module 'Optimizer'
-        $script:loggerModule | Write-Debug "Critical processes: $($script:criticalProcessList.Count)" -Module 'Optimizer'
+        Write-Info "Optimizer initialized" -Module 'Optimizer'
+        Write-Debug "Safe processes: $($script:safeProcessList.Count)" -Module 'Optimizer'
+        Write-Debug "Critical processes: $($script:criticalProcessList.Count)" -Module 'Optimizer'
         if ($preGame.enabled) {
-            $script:loggerModule | Write-Info "Pre-game optimization enabled" -Module 'Optimizer'
+            Write-Info "Pre-game optimization enabled" -Module 'Optimizer'
         }
 
         $script:initialized = $true
     }
     catch {
-        if ($script:loggerModule) {
-            $script:loggerModule | Write-ErrorLog "Optimizer initialization failed: $($_.Exception.Message)" -Module 'Optimizer' -Exception $_
-        }
+        Write-ErrorLog "Optimizer initialization failed: $($_.Exception.Message)" -Module 'Optimizer' -Exception $_
         throw
     }
 }
@@ -141,14 +138,15 @@ function On-GamingModeStarted {
 #>
     $script:inGamingMode = $true
     $script:currentGameProcess = $GameProcess
-    $script:loggerModule | Write-Info "Optimizer: Gaming Mode started for $($GameProcess.ProcessName)" -Module 'Optimizer'
+    Write-Info "Optimizer: Gaming Mode started for $($GameProcess.ProcessName)" -Module 'Optimizer'
+
+    # NOTE: CPU affinity, timer resolution, GPU priority, advanced power settings,
+    # and network optimizations are now handled by ProcessManager and NetworkOptimizer modules.
+    # This module focuses on pre-game optimizations only.
 
     # DO NOT suppress notifications - Focus Assist can interfere with game audio
     # and cause unexpected behavior in some games (e.g., Valorant)
     # Suppress-Notifications
-
-    # Minimal optimization - do NOT perform heavy operations during gaming
-    # Invoke-GamingOptimization -GameProcess $GameProcess -Metrics ($script:monitoringModule | Get-CurrentMetrics)
 }
 
 function On-GamingModeEnded {
@@ -158,7 +156,7 @@ function On-GamingModeEnded {
 #>
     $script:inGamingMode = $false
     $script:currentGameProcess = $null
-    $script:loggerModule | Write-Info "Optimizer: Gaming Mode ended" -Module 'Optimizer'
+    Write-Info "Optimizer: Gaming Mode ended" -Module 'Optimizer'
 
     # Restore notifications
     if ($script:notificationsSuppressed) {
@@ -181,17 +179,17 @@ function Invoke-PreGameOptimization {
     Safe for anti-cheat (runs before game process exists).
 #>
     if ($script:preGameOptimizationDone) {
-        $script:loggerModule | Write-Debug "Pre-game optimization already done, skipping" -Module 'Optimizer'
+        Write-Debug "Pre-game optimization already done, skipping" -Module 'Optimizer'
         return
     }
 
     $preGameConfig = $script:preGameConfig
     if (-not $preGameConfig.enabled) {
-        $script:loggerModule | Write-Debug "Pre-game optimization disabled in config" -Module 'Optimizer'
+        Write-Debug "Pre-game optimization disabled in config" -Module 'Optimizer'
         return
     }
 
-    $script:loggerModule | Write-Info "Starting pre-game optimization..." -Module 'Optimizer'
+    Write-Info "Starting pre-game optimization..." -Module 'Optimizer'
 
     try {
         # 1. Clean standby memory (reduces RAM pressure for integrated GPU)
@@ -235,10 +233,10 @@ function Invoke-PreGameOptimization {
         }
 
         $script:preGameOptimizationDone = $true
-        $script:loggerModule | Write-Info "Pre-game optimization completed" -Module 'Optimizer'
+        Write-Info "Pre-game optimization completed" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-ErrorLog "Pre-game optimization failed: $($_.Exception.Message)" -Module 'Optimizer' -Exception $_
+        Write-ErrorLog "Pre-game optimization failed: $($_.Exception.Message)" -Module 'Optimizer' -Exception $_
     }
 }
 
@@ -251,7 +249,7 @@ function Invoke-PostGameCleanup {
         return
     }
 
-    $script:loggerModule | Write-Info "Running post-game cleanup..." -Module 'Optimizer'
+    Write-Info "Running post-game cleanup..." -Module 'Optimizer'
 
     try {
         $powerMgmt = $script:configModule | Get-Config 'optimization.powerManagement'
@@ -289,74 +287,41 @@ function Invoke-PostGameCleanup {
         $script:dvrWasEnabled = $false
         $script:gpuSchedulingWasEnabled = $false
 
-        $script:loggerModule | Write-Info "Post-game cleanup completed" -Module 'Optimizer'
+        Write-Info "Post-game cleanup completed" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-ErrorLog "Post-game cleanup failed: $($_.Exception.Message)" -Module 'Optimizer' -Exception $_
+        Write-ErrorLog "Post-game cleanup failed: $($_.Exception.Message)" -Module 'Optimizer' -Exception $_
     }
 }
 
 function Invoke-StandbyMemoryCleanup {
 <#
 .SYNOPSIS
-    Cleans standby memory (cached pages) to free RAM for integrated GPU.
-    Uses P/Invoke to call Windows API EmptyWorkingSet - safe, no external tools.
+    Performs safe, lightweight memory cleanup for the optimizer process only.
+    Does NOT trim other processes' working sets (causes stutters, audio glitches, network jitter).
 #>
-    $script:loggerModule | Write-Debug "Cleaning standby memory..." -Module 'Optimizer'
+    Write-Debug "Performing safe memory cleanup (own process only)..." -Module 'Optimizer'
 
     try {
-        # Define P/Invoke signature for EmptyWorkingSet
-        $signature = @'
-        using System;
-        using System.Runtime.InteropServices;
-        public class MemoryUtils {
-            [DllImport("psapi.dll", SetLastError = true)]
-            public static extern bool EmptyWorkingSet(IntPtr hProcess);
-        }
-'@
-        Add-Type -TypeDefinition $signature -Language CSharp -ErrorAction SilentlyContinue
+        # Only clean up our own process memory - safe, no side effects
+        $process = Get-Process -Id $PID -ErrorAction SilentlyContinue
+        if ($process) {
+            $beforeMB = [math]::Round($process.WorkingSet64 / 1MB, 1)
+            [System.GC]::Collect()
+            [System.GC]::WaitForPendingFinalizers()
+            [System.GC]::Collect()
+            $afterMB = [math]::Round($process.WorkingSet64 / 1MB, 1)
+            $freed = [math]::Round($beforeMB - $afterMB, 1)
 
-        # Method 1: Trim working sets of non-critical processes
-        $processes = Get-Process -ErrorAction SilentlyContinue
-        $cleaned = 0
-
-        foreach ($proc in $processes) {
-            try {
-                $procNameLower = $proc.ProcessName.ToLower()
-
-                # Skip critical processes
-                if ($script:criticalProcessList -contains $procNameLower) {
-                    continue
-                }
-
-                # Skip our own process
-                if ($proc.Id -eq $PID) {
-                    continue
-                }
-
-                # Only trim processes with significant working set (>50MB)
-                if ($proc.WorkingSet64 -gt 50MB) {
-                    # EmptyWorkingSet is a safe Windows API call
-                    $result = [MemoryUtils]::EmptyWorkingSet($proc.Handle)
-                    if ($result) {
-                        $cleaned++
-                    }
-                }
-            }
-            catch {
-                # Skip processes we can't access
+            if ($freed -gt 0) {
+                Write-Debug "Memory cleanup: freed $freed MB (was $beforeMB MB, now $afterMB MB)" -Module 'Optimizer'
             }
         }
 
-        # Method 2: Force GC on our own process
-        [System.GC]::Collect()
-        [System.GC]::WaitForPendingFinalizers()
-        [System.GC]::Collect()
-
-        $script:loggerModule | Write-Info "Standby memory cleanup: trimmed $cleaned processes" -Module 'Optimizer'
+        Write-Info "Safe memory cleanup completed (own process only)" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-Warning "Standby memory cleanup failed: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Memory cleanup failed: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -366,14 +331,14 @@ function Invoke-SetHighPerformancePowerPlan {
     Sets power plan to High Performance or Ultimate Performance.
     Stores original plan for restoration.
 #>
-    $script:loggerModule | Write-Debug "Setting High Performance power plan..." -Module 'Optimizer'
+    Write-Debug "Setting High Performance power plan..." -Module 'Optimizer'
 
     try {
         # Get current active power plan
         $currentPlan = powercfg /getactivescheme
         if ($currentPlan -match '([a-f0-9-]{36})') {
             $script:originalPowerPlan = $matches[1]
-            $script:loggerModule | Write-Debug "Original power plan: $($script:originalPowerPlan)" -Module 'Optimizer'
+            Write-Debug "Original power plan: $($script:originalPowerPlan)" -Module 'Optimizer'
         }
 
         # Try Ultimate Performance first (Windows 10 1809+), fallback to High Performance
@@ -396,14 +361,14 @@ function Invoke-SetHighPerformancePowerPlan {
 
         if ($planExists -and $targetGuid) {
             powercfg /setactive $targetGuid | Out-Null
-            $script:loggerModule | Write-Info "Power plan set to High Performance/Ultimate Performance" -Module 'Optimizer'
+            Write-Info "Power plan set to High Performance/Ultimate Performance" -Module 'Optimizer'
         }
         else {
-            $script:loggerModule | Write-Warning "High Performance power plan not found" -Module 'Optimizer'
+            Write-Warning "High Performance power plan not found" -Module 'Optimizer'
         }
     }
     catch {
-        $script:loggerModule | Write-Warning "Failed to set power plan: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Failed to set power plan: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -417,14 +382,14 @@ function Invoke-RestorePowerPlan {
 .SYNOPSIS
     Restores the original power plan.
 #>
-    $script:loggerModule | Write-Debug "Restoring original power plan..." -Module 'Optimizer'
+    Write-Debug "Restoring original power plan..." -Module 'Optimizer'
 
     try {
         powercfg /setactive $OriginalPlanGuid | Out-Null
-        $script:loggerModule | Write-Info "Original power plan restored" -Module 'Optimizer'
+        Write-Info "Original power plan restored" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-Warning "Failed to restore power plan: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Failed to restore power plan: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -433,7 +398,7 @@ function Invoke-EnableWindowsGameMode {
 .SYNOPSIS
     Enables Windows Game Mode via registry.
 #>
-    $script:loggerModule | Write-Debug "Enabling Windows Game Mode..." -Module 'Optimizer'
+    Write-Debug "Enabling Windows Game Mode..." -Module 'Optimizer'
 
     try {
         # Check current state
@@ -466,10 +431,10 @@ function Invoke-EnableWindowsGameMode {
         Set-ItemProperty -Path $sysRegPath -Name 'AllowAutoGameMode' -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
         Set-ItemProperty -Path $sysRegPath -Name 'AutoGameModeEnabled' -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
 
-        $script:loggerModule | Write-Info "Windows Game Mode enabled" -Module 'Optimizer'
+        Write-Info "Windows Game Mode enabled" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-Warning "Failed to enable Game Mode: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Failed to enable Game Mode: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -483,10 +448,10 @@ function Invoke-DisableWindowsGameMode {
         Set-ItemProperty -Path 'HKCU:\Software\Microsoft\GameBar' -Name 'AutoGameModeEnabled' -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
         Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\GameBar' -Name 'AllowAutoGameMode' -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
         Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\GameBar' -Name 'AutoGameModeEnabled' -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
-        $script:loggerModule | Write-Info "Windows Game Mode disabled" -Module 'Optimizer'
+        Write-Info "Windows Game Mode disabled" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-Warning "Failed to disable Game Mode: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Failed to disable Game Mode: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -495,7 +460,7 @@ function Invoke-DisableGameBar {
 .SYNOPSIS
     Disables Xbox Game Bar (saves resources, prevents overlay interference).
 #>
-    $script:loggerModule | Write-Debug "Disabling Xbox Game Bar..." -Module 'Optimizer'
+    Write-Debug "Disabling Xbox Game Bar..." -Module 'Optimizer'
 
     try {
         # Check current state
@@ -521,10 +486,10 @@ function Invoke-DisableGameBar {
         }
         Set-ItemProperty -Path $gamingPath -Name 'GameDVR_Enabled' -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
 
-        $script:loggerModule | Write-Info "Xbox Game Bar disabled" -Module 'Optimizer'
+        Write-Info "Xbox Game Bar disabled" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-Warning "Failed to disable Game Bar: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Failed to disable Game Bar: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -537,10 +502,10 @@ function Invoke-EnableGameBar {
         Set-ItemProperty -Path 'HKCU:\Software\Microsoft\GameBar' -Name 'AllowGameDVR' -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
         Set-ItemProperty -Path 'HKCU:\Software\Microsoft\GameBar' -Name 'ShowStartupPanel' -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
         Set-ItemProperty -Path 'HKCU:\System\GameConfigStore' -Name 'GameDVR_Enabled' -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
-        $script:loggerModule | Write-Info "Xbox Game Bar re-enabled" -Module 'Optimizer'
+        Write-Info "Xbox Game Bar re-enabled" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-Warning "Failed to enable Game Bar: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Failed to enable Game Bar: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -549,7 +514,7 @@ function Invoke-DisableDVR {
 .SYNOPSIS
     Disables Game DVR (background recording) to save resources.
 #>
-    $script:loggerModule | Write-Debug "Disabling Game DVR..." -Module 'Optimizer'
+    Write-Debug "Disabling Game DVR..." -Module 'Optimizer'
 
     try {
         # Check current state
@@ -566,10 +531,10 @@ function Invoke-DisableDVR {
         Set-ItemProperty -Path 'HKCU:\System\GameConfigStore' -Name 'GameDVR_Enabled' -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
         Set-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR' -Name 'AllowGameDVR' -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
 
-        $script:loggerModule | Write-Info "Game DVR disabled" -Module 'Optimizer'
+        Write-Info "Game DVR disabled" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-Warning "Failed to disable DVR: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Failed to disable DVR: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -581,43 +546,35 @@ function Invoke-EnableDVR {
     try {
         Set-ItemProperty -Path 'HKCU:\Software\Microsoft\GameBar' -Name 'AllowGameDVR' -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
         Set-ItemProperty -Path 'HKCU:\System\GameConfigStore' -Name 'GameDVR_Enabled' -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
-        $script:loggerModule | Write-Info "Game DVR re-enabled" -Module 'Optimizer'
+        Write-Info "Game DVR re-enabled" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-Warning "Failed to enable DVR: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Failed to enable DVR: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
 function Invoke-ReduceBackgroundApps {
 <#
 .SYNOPSIS
-    Reduces background app activity via privacy settings.
+    Reduces background app activity via Windows privacy settings only.
+    Does NOT change process priorities (causes audio glitches, input lag, anti-cheat issues).
 #>
-    $script:loggerModule | Write-Debug "Reducing background apps..." -Module 'Optimizer'
+    Write-Debug "Reducing background apps (privacy settings only)..." -Module 'Optimizer'
 
     try {
-        # Disable background apps globally (requires admin for HKLM)
+        # Disable background apps globally via registry (safe, no process manipulation)
         Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications' -Name 'GlobalUserDisabled' -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
 
-        # Put specific safe processes to lower priority (not the game)
-        $processes = Get-Process -ErrorAction SilentlyContinue
-        foreach ($proc in $processes) {
-            try {
-                $procNameLower = $proc.ProcessName.ToLower()
-                if ($script:safeProcessList -contains $procNameLower -and $proc.Id -ne $PID) {
-                    # Only lower priority if not already low
-                    if ($proc.PriorityClass -eq 'Normal') {
-                        $proc.PriorityClass = 'BelowNormal'
-                    }
-                }
-            }
-            catch { }
-        }
+        # NOTE: We do NOT change process priorities here because:
+        # - Causes audio crackling in Discord/voice apps
+        # - Causes input lag in browsers
+        # - Visible to anti-cheat systems (Vanguard, EAC, BattlEye)
+        # - Windows Game Mode handles scheduling at kernel level
 
-        $script:loggerModule | Write-Info "Background apps reduced" -Module 'Optimizer'
+        Write-Info "Background apps reduced (privacy settings only)" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-Warning "Failed to reduce background apps: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Failed to reduce background apps: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -626,7 +583,7 @@ function Invoke-PrioritizeForegroundApps {
 .SYNOPSIS
     Sets Windows to prioritize foreground applications.
 #>
-    $script:loggerModule | Write-Debug "Prioritizing foreground apps..." -Module 'Optimizer'
+    Write-Debug "Prioritizing foreground apps..." -Module 'Optimizer'
 
     try {
         # Set foreground lock timeout to 0 (allow immediate foreground focus)
@@ -635,10 +592,10 @@ function Invoke-PrioritizeForegroundApps {
         # Enable foreground priority boost
         Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\PriorityControl' -Name 'Win32PrioritySeparation' -Value 26 -Type DWord -Force -ErrorAction SilentlyContinue
 
-        $script:loggerModule | Write-Info "Foreground app prioritization enabled" -Module 'Optimizer'
+        Write-Info "Foreground app prioritization enabled" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-Warning "Failed to prioritize foreground apps: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Failed to prioritize foreground apps: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -648,7 +605,7 @@ function Invoke-EnableGpuScheduling {
     Enables Hardware-accelerated GPU scheduling (Windows 10 2004+).
     Helps with integrated GPU latency.
 #>
-    $script:loggerModule | Write-Debug "Enabling Hardware-accelerated GPU scheduling..." -Module 'Optimizer'
+    Write-Debug "Enabling Hardware-accelerated GPU scheduling..." -Module 'Optimizer'
 
     try {
         # Check current state
@@ -666,10 +623,10 @@ function Invoke-EnableGpuScheduling {
         }
         Set-ItemProperty -Path $regPath -Name 'HwSchMode' -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
 
-        $script:loggerModule | Write-Info "Hardware-accelerated GPU scheduling enabled (may require reboot)" -Module 'Optimizer'
+        Write-Info "Hardware-accelerated GPU scheduling enabled (may require reboot)" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-Warning "Failed to enable GPU scheduling: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Failed to enable GPU scheduling: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -680,10 +637,10 @@ function Invoke-DisableGpuScheduling {
 #>
     try {
         Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers' -Name 'HwSchMode' -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
-        $script:loggerModule | Write-Info "Hardware-accelerated GPU scheduling disabled" -Module 'Optimizer'
+        Write-Info "Hardware-accelerated GPU scheduling disabled" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-Warning "Failed to disable GPU scheduling: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Failed to disable GPU scheduling: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -699,7 +656,7 @@ function Invoke-IdleCleanup {
         return
     }
 
-    $script:loggerModule | Write-Debug "Performing idle cleanup" -Module 'Optimizer'
+    Write-Debug "Performing idle cleanup" -Module 'Optimizer'
 
     try {
         # Force garbage collection for our own process
@@ -711,10 +668,10 @@ function Invoke-IdleCleanup {
         # (This is handled automatically by PowerShell)
 
         $script:lastCleanupTime = $now
-        $script:loggerModule | Write-Debug "Idle cleanup completed" -Module 'Optimizer'
+        Write-Debug "Idle cleanup completed" -Module 'Optimizer'
     }
     catch {
-        $script:loggerModule | Write-Warning "Idle cleanup failed: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Warning "Idle cleanup failed: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -773,7 +730,6 @@ function Invoke-AdaptiveManagement {
     #
     # The optimizer does NOTHING during gaming - it's purely passive.
 }
-}
 
 function Invoke-SafeMemoryCleanup {
 <#
@@ -792,12 +748,12 @@ function Invoke-SafeMemoryCleanup {
             $freed = [math]::Round($beforeMB - $afterMB, 1)
 
             if ($freed -gt 0) {
-                $script:loggerModule | Write-Debug "Memory cleanup: freed $freed MB (was $beforeMB MB, now $afterMB MB)" -Module 'Optimizer'
+                Write-Debug "Memory cleanup: freed $freed MB (was $beforeMB MB, now $afterMB MB)" -Module 'Optimizer'
             }
         }
     }
     catch {
-        $script:loggerModule | Write-Debug "Memory cleanup failed: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Debug "Memory cleanup failed: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -813,11 +769,11 @@ function Suppress-Notifications {
         if (Test-Path $regPath) {
             Set-ItemProperty -Path $regPath -Name 'ManualMode' -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
             $script:notificationsSuppressed = $true
-            $script:loggerModule | Write-Debug "Notifications suppressed (Focus Assist enabled)" -Module 'Optimizer'
+            Write-Debug "Notifications suppressed (Focus Assist enabled)" -Module 'Optimizer'
         }
     }
     catch {
-        $script:loggerModule | Write-Debug "Failed to suppress notifications: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Debug "Failed to suppress notifications: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -831,11 +787,11 @@ function Restore-Notifications {
         if (Test-Path $regPath) {
             Set-ItemProperty -Path $regPath -Name 'ManualMode' -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
             $script:notificationsSuppressed = $false
-            $script:loggerModule | Write-Debug "Notifications restored" -Module 'Optimizer'
+            Write-Debug "Notifications restored" -Module 'Optimizer'
         }
     }
     catch {
-        $script:loggerModule | Write-Debug "Failed to restore notifications: $($_.Exception.Message)" -Module 'Optimizer'
+        Write-Debug "Failed to restore notifications: $($_.Exception.Message)" -Module 'Optimizer'
     }
 }
 
@@ -850,7 +806,15 @@ function Cleanup-Optimizer {
 
     $script:initialized = $false
 
-    if ($script:loggerModule) {
-        $script:loggerModule | Write-Info "Optimizer cleaned up" -Module 'Optimizer'
-    }
+    Write-Info "Optimizer cleaned up" -Module 'Optimizer'
 }
+
+Export-ModuleMember -Function @(
+    'Initialize-Optimizer',
+    'On-GamingModeStarted',
+    'On-GamingModeEnded',
+    'Invoke-PreGameOptimization',
+    'Invoke-PostGameCleanup',
+    'Invoke-IdleCleanup',
+    'Cleanup-Optimizer'
+)

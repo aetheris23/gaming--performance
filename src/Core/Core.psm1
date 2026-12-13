@@ -34,6 +34,8 @@ $script:loggerModule = $null
 $script:gameDetectionModule = $null
 $script:monitoringModule = $null
 $script:optimizationModule = $null
+$script:processManagerModule = $null
+$script:networkOptimizerModule = $null
 
 Export-ModuleMember -Function @(
     'Initialize-Core',
@@ -68,13 +70,13 @@ function Initialize-Core {
 
         # Initialize logging
         $loggerPath = Join-Path $PSScriptRoot '..\Logging\Logger.psm1'
-        $script:loggerModule = Import-Module -Name $loggerPath -PassThru -Force -ErrorAction Stop
-        $script:loggerModule | Initialize-Logger
+        Import-Module -Name $loggerPath -Force -ErrorAction Stop
+        Initialize-Logger
 
         # Log startup
-        $script:loggerModule | Write-Info "Starting Gaming Performance v$($script:configModule | Get-Config 'application.version')" -Module 'Core'
-        $script:loggerModule | Write-Info "PowerShell Version: $($PSVersionTable.PSVersion)" -Module 'Core'
-        $script:loggerModule | Write-Info "OS: $([System.Environment]::OSVersion.Version)" -Module 'Core'
+        Write-Info "Starting Gaming Performance v$($script:configModule | Get-Config 'application.version')" -Module 'Core'
+        Write-Info "PowerShell Version: $($PSVersionTable.PSVersion)" -Module 'Core'
+        Write-Info "OS: $([System.Environment]::OSVersion.Version)" -Module 'Core'
 
         # Load other modules
         $gameDetectionPath = Join-Path $PSScriptRoot '..\GameDetection\GameDetection.psm1'
@@ -86,10 +88,18 @@ function Initialize-Core {
         $optimizationPath = Join-Path $PSScriptRoot '..\Optimization\Optimizer.psm1'
         $script:optimizationModule = Import-Module -Name $optimizationPath -PassThru -Force -ErrorAction Stop
 
+        $processManagerPath = Join-Path $PSScriptRoot '..\Core\ProcessManager.psm1'
+        $script:processManagerModule = Import-Module -Name $processManagerPath -PassThru -Force -ErrorAction Stop
+
+        $networkOptimizerPath = Join-Path $PSScriptRoot '..\Network\NetworkOptimizer.psm1'
+        $script:networkOptimizerModule = Import-Module -Name $networkOptimizerPath -PassThru -Force -ErrorAction Stop
+
         # Initialize modules
         $script:gameDetectionModule | Initialize-GameDetection
         $script:monitoringModule | Initialize-Monitoring
         $script:optimizationModule | Initialize-Optimizer
+        $script:processManagerModule | Initialize-ProcessManager
+        $script:networkOptimizerModule | Initialize-NetworkOptimizer
 
         # Register event callbacks
         $script:gameDetectionModule | Register-GameDetectionCallbacks `
@@ -100,13 +110,13 @@ function Initialize-Core {
         $script:modulesLoaded = $true
         $script:appState = 'Idle'
 
-        $script:loggerModule | Write-Info "Core initialized successfully" -Module 'Core'
+        Write-Info "Core initialized successfully" -Module 'Core'
         return $true
     }
     catch {
         $errorMsg = "Core initialization failed: $($_.Exception.Message)"
         if ($script:loggerModule) {
-            $script:loggerModule | Write-ErrorLog $errorMsg -Module 'Core' -Exception $_
+            Write-ErrorLog $errorMsg -Module 'Core' -Exception $_
         }
         else {
             Write-Error $errorMsg
@@ -130,7 +140,7 @@ function Start-Core {
         }
     }
 
-    $script:loggerModule | Write-Info "Starting main loop" -Module 'Core'
+    Write-Info "Starting main loop" -Module 'Core'
 
     $checkInterval = $script:configModule | Get-Config 'gameDetection.checkIntervalSeconds'
     $idleCheckInterval = $script:configModule | Get-Config 'gameDetection.idleCheckIntervalSeconds'
@@ -165,7 +175,8 @@ function Start-Core {
             $sleepMs = ($currentInterval * 1000) - $elapsed.TotalMilliseconds
 
             if ($sleepMs -gt 0) {
-                Start-Sleep -Milliseconds [math]::Max(100, $sleepMs)
+                $sleepMsInt = [math]::Max(100, [int]$sleepMs)
+                Start-Sleep -Milliseconds $sleepMsInt
             }
             else {
                 # Yield briefly if we're behind
@@ -174,7 +185,7 @@ function Start-Core {
         }
     }
     catch {
-        $script:loggerModule | Write-ErrorLog "Main loop error: $($_.Exception.Message)" -Module 'Core' -Exception $_
+        Write-ErrorLog "Main loop error: $($_.Exception.Message)" -Module 'Core' -Exception $_
         Handle-CriticalError $_
     }
     finally {
@@ -243,29 +254,28 @@ function Invoke-HealthCheck {
     $healthCheckInterval = $script:configModule | Get-Config 'recovery.healthCheckIntervalSeconds'
     $lastHealthCheck = if ($script:lastHealthCheck) { $script:lastHealthCheck } else { $script:startupTime }
 
-    if ((Get-Date) - $lastHealthCheck).TotalSeconds -ge $healthCheckInterval {
+    if (((Get-Date) - $lastHealthCheck).TotalSeconds -ge $healthCheckInterval) {
         $script:lastHealthCheck = Get-Date
 
-        # Check memory usage
+        # Check memory usage (log only, NO forced GC - let .NET GC handle it naturally)
         $process = Get-Process -Id $PID -ErrorAction SilentlyContinue
         if ($process) {
             $memMB = $process.WorkingSet64 / 1MB
-            $maxMem = 200 # MB - safety threshold
+            $maxMem = 300 # MB - safety threshold (increased from 200)
             if ($memMB -gt $maxMem) {
-                $script:loggerModule | Write-Warning "High memory usage detected: $([math]::Round($memMB, 1)) MB" -Module 'Core'
-                # Force garbage collection
-                [System.GC]::Collect()
-                [System.GC]::WaitForPendingFinalizers()
+                Write-Warning "High memory usage detected: $([math]::Round($memMB, 1)) MB (threshold: $maxMem MB)" -Module 'Core'
+                # Do NOT force GC - causes stutters. .NET GC is self-tuning.
+                # Only log for diagnostics.
             }
         }
 
         # Check module health
         if (-not $script:modulesLoaded) {
-            $script:loggerModule | Write-ErrorLog "Modules appear unloaded, attempting recovery" -Module 'Core'
+            Write-ErrorLog "Modules appear unloaded, attempting recovery" -Module 'Core'
             Initialize-Core
         }
     }
-}
+}
 
 function Register-GameDetected {
     param (
@@ -286,8 +296,8 @@ function Register-GameDetected {
         return
     }
 
-    $script:loggerModule | Write-Info "Game detected: $($GameInfo.ProcessName) (PID: $($GameInfo.Id))" -Module 'Core'
-    $script:loggerModule | Write-Info "Transitioning to Gaming Mode" -Module 'Core'
+    Write-Info "Game detected: $($GameInfo.ProcessName) (PID: $($GameInfo.Id))" -Module 'Core'
+    Write-Info "Transitioning to Gaming Mode" -Module 'Core'
 
     $script:appState = 'Gaming'
     $script:detectedGame = $GameInfo
@@ -295,8 +305,10 @@ function Register-GameDetected {
     # Notify modules
     $script:monitoringModule | On-GamingModeStarted -GameProcess $GameInfo
     $script:optimizationModule | On-GamingModeStarted -GameProcess $GameInfo
+    $script:processManagerModule | On-GamingModeStarted -GameProcess $GameInfo
+    $script:networkOptimizerModule | On-GamingModeStarted -GameProcess $GameInfo
 
-    $script:loggerModule | Write-Info "Gaming Mode activated" -Module 'Core'
+    Write-Info "Gaming Mode activated" -Module 'Core'
 }
 
 function Register-GameClosed {
@@ -309,17 +321,19 @@ function Register-GameClosed {
     }
 
     $gameName = if ($script:detectedGame) { $script:detectedGame.ProcessName } else { 'Unknown' }
-    $script:loggerModule | Write-Info "Game closed: $gameName" -Module 'Core'
-    $script:loggerModule | Write-Info "Transitioning to Idle Mode" -Module 'Core'
+    Write-Info "Game closed: $gameName" -Module 'Core'
+    Write-Info "Transitioning to Idle Mode" -Module 'Core'
 
     # Notify modules
     $script:monitoringModule | On-GamingModeEnded
     $script:optimizationModule | On-GamingModeEnded
+    $script:processManagerModule | On-GamingModeEnded
+    $script:networkOptimizerModule | On-GamingModeEnded
 
     $script:appState = 'Idle'
     $script:detectedGame = $null
 
-    $script:loggerModule | Write-Info "Idle Mode activated" -Module 'Core'
+    Write-Info "Idle Mode activated" -Module 'Core'
 }
 
 function Register-PreGameOptimization {
@@ -336,7 +350,7 @@ function Register-PreGameOptimization {
     Hashtable containing optimization trigger reason.
 #>
     $reason = $OptimizationInfo.Reason
-    $script:loggerModule | Write-Info "Pre-game optimization triggered: $reason" -Module 'Core'
+    Write-Info "Pre-game optimization triggered: $reason" -Module 'Core'
 
     # Run pre-game optimization
     $script:optimizationModule | Invoke-PreGameOptimization
@@ -352,26 +366,26 @@ function Handle-CriticalError {
     $maxRestarts = $script:configModule | Get-Config 'recovery.maxRestartAttempts'
     $restartDelay = $script:configModule | Get-Config 'recovery.restartDelaySeconds'
 
-    $script:loggerModule | Write-ErrorLog "Critical error (attempt $($script:restartCount)/$maxRestarts): $($Exception.Message)" -Module 'Core' -Exception $Exception
+    Write-ErrorLog "Critical error (attempt $($script:restartCount)/$maxRestarts): $($Exception.Message)" -Module 'Core' -Exception $Exception
 
     if ($script:restartCount -le $maxRestarts) {
-        $script:loggerModule | Write-Info "Waiting $restartDelay seconds before recovery attempt" -Module 'Core'
+        Write-Info "Waiting $restartDelay seconds before recovery attempt" -Module 'Core'
         Start-Sleep -Seconds $restartDelay
 
         # Attempt recovery
         try {
             $script:modulesLoaded = $false
             if (Initialize-Core) {
-                $script:loggerModule | Write-Info "Recovery successful" -Module 'Core'
+                Write-Info "Recovery successful" -Module 'Core'
                 return
             }
         }
         catch {
-            $script:loggerModule | Write-ErrorLog "Recovery failed: $($_.Exception.Message)" -Module 'Core' -Exception $_
+            Write-ErrorLog "Recovery failed: $($_.Exception.Message)" -Module 'Core' -Exception $_
         }
     }
 
-    $script:loggerModule | Write-ErrorLog "Max restart attempts reached, shutting down" -Module 'Core'
+    Write-ErrorLog "Max restart attempts reached, shutting down" -Module 'Core'
     Request-Shutdown
 }
 
@@ -387,7 +401,7 @@ function Stop-Core {
     $script:appState = 'ShuttingDown'
     $script:shutdownRequested = $true
 
-    $script:loggerModule | Write-Info "Shutting down Gaming Performance" -Module 'Core'
+    Write-Info "Shutting down Gaming Performance" -Module 'Core'
 
     # Cleanup modules
     try {
@@ -400,14 +414,20 @@ function Stop-Core {
         if ($script:optimizationModule) {
             $script:optimizationModule | Cleanup-Optimizer
         }
+        if ($script:processManagerModule) {
+            $script:processManagerModule | Cleanup-ProcessManager
+        }
+        if ($script:networkOptimizerModule) {
+            $script:networkOptimizerModule | Cleanup-NetworkOptimizer
+        }
     }
     catch {
-        $script:loggerModule | Write-Warning "Error during module cleanup: $($_.Exception.Message)" -Module 'Core'
+        Write-Warning "Error during module cleanup: $($_.Exception.Message)" -Module 'Core'
     }
 
     $uptime = Get-Uptime
-    $script:loggerModule | Write-Info "Uptime: $uptime" -Module 'Core'
-    $script:loggerModule | Write-Info "Shutdown complete" -Module 'Core'
+    Write-Info "Uptime: $uptime" -Module 'Core'
+    Write-Info "Shutdown complete" -Module 'Core'
 }
 
 function Get-AppState {

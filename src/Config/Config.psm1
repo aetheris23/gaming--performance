@@ -24,16 +24,6 @@ $script:userConfigPath = Join-Path $env:APPDATA 'GamingPerformance\config.json'
 $script:config = $null
 $script:configLoaded = $false
 
-# Export functions
-Export-ModuleMember -Function @(
-    'Get-Config',
-    'Set-Config',
-    'Save-Config',
-    'Reload-Config',
-    'Get-ConfigPath',
-    'Test-ConfigValid'
-)
-
 function Get-ConfigPath {
 <#
 .SYNOPSIS
@@ -62,8 +52,9 @@ function Load-DefaultConfig {
     try {
         if (Test-Path $script:configPath) {
             $jsonContent = Get-Content $script:configPath -Raw -Encoding UTF8
-            $config = $jsonContent | ConvertFrom-Json -Depth 10
-            return $config
+            # ConvertFrom-Json in PS 5.1 doesn't support -Depth parameter
+            $config = $jsonContent | ConvertFrom-Json
+            return ConvertTo-Hashtable $config
         }
         else {
             Write-Error "Default configuration file not found at: $script:configPath"
@@ -87,8 +78,8 @@ function Load-UserConfig {
     try {
         if (Test-Path $script:userConfigPath) {
             $jsonContent = Get-Content $script:userConfigPath -Raw -Encoding UTF8
-            $config = $jsonContent | ConvertFrom-Json -Depth 10
-            return $config
+            $config = $jsonContent | ConvertFrom-Json
+            return ConvertTo-Hashtable $config
         }
         return @{}
     }
@@ -96,6 +87,32 @@ function Load-UserConfig {
         Write-Warning "Failed to load user configuration: $($_.Exception.Message)"
         return @{}
     }
+}
+
+function ConvertTo-Hashtable {
+    param (
+        [Parameter(Mandatory=$true)]
+        $InputObject
+    )
+
+    if ($InputObject -is [hashtable]) {
+        return $InputObject
+    }
+    if ($InputObject -is [PSCustomObject]) {
+        $hash = @{}
+        foreach ($prop in $InputObject.PSObject.Properties) {
+            $hash[$prop.Name] = ConvertTo-Hashtable $prop.Value
+        }
+        return $hash
+    }
+    if ($InputObject -is [array]) {
+        $result = @()
+        foreach ($item in $InputObject) {
+            $result += ConvertTo-Hashtable $item
+        }
+        return $result
+    }
+    return $InputObject
 }
 
 function Merge-Config {
@@ -279,7 +296,7 @@ function Save-Config {
             New-Item -ItemType Directory -Path $userConfigDir -Force | Out-Null
         }
 
-        $json = $script:config | ConvertTo-Json -Depth 10 -Compress
+        $json = $script:config | ConvertTo-Json -Compress
         $json | Set-Content $script:userConfigPath -Encoding UTF8
         return $true
     }
@@ -352,6 +369,15 @@ function Test-ConfigValid {
 
     return $true
 }
+
+Export-ModuleMember -Function @(
+    'Get-Config',
+    'Set-Config',
+    'Save-Config',
+    'Reload-Config',
+    'Get-ConfigPath',
+    'Test-ConfigValid'
+)
 
 # Initialize on module import
 Initialize-Config

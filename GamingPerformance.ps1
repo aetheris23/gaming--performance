@@ -8,9 +8,20 @@
 
 .NOTES
     Author: Gaming Performance Team
-    Version: 1.1.0
+    Version: 1.2.0
     Requires: Windows PowerShell 5.1 or PowerShell 7.x
 #>
+
+param(
+    [Parameter(Position = 0)]
+    [ValidateSet('run', 'install', 'uninstall', 'test', 'status')]
+    [string]$Command = 'run',
+
+    [switch]$Help,
+    [switch]$Version,
+    [switch]$VerboseOutput,
+    [switch]$DebugOutput
+)
 
 # Prevent running in restricted environments
 if ($PSVersionTable.PSVersion.Major -lt 5) {
@@ -28,6 +39,22 @@ $ErrorActionPreference = 'Stop'
 $scriptDir = Split-Path $MyInvocation.MyCommand.Definition -Parent
 $srcDir = Join-Path $scriptDir 'src'
 
+# Import logger module first (required for Core module)
+$loggerPath = Join-Path $srcDir 'Logging\Logger.psm1'
+if (-not (Test-Path $loggerPath)) {
+    Write-Error "Logger module not found at: $loggerPath"
+    exit 1
+}
+
+try {
+    Import-Module -Name $loggerPath -Force -ErrorAction Stop
+    Initialize-Logger -LogToConsole $VerboseOutput
+}
+catch {
+    Write-Error "Failed to load logger module: $($_.Exception.Message)"
+    exit 1
+}
+
 # Import core module
 $corePath = Join-Path $srcDir 'Core\Core.psm1'
 if (-not (Test-Path $corePath)) {
@@ -44,24 +71,12 @@ catch {
 }
 
 # Parse command line arguments
-$command = 'run'
+$command = $Command
 $showHelp = $false
 $showVersion = $false
 
-param(
-    [Parameter(Position = 0)]
-    [ValidateSet('run', 'install', 'uninstall', 'test', 'status')]
-    [string]$Command = 'run',
-
-    [switch]$Help,
-    [switch]$Version,
-    [switch]$Verbose,
-    [switch]$Debug
-)
-
 if ($Help) { $showHelp = $true }
 if ($Version) { $showVersion = $true }
-$command = $Command
 
 function Show-Help {
     @"
@@ -114,7 +129,11 @@ function Run-Test {
 
     # Test 1: Configuration loading
     try {
-        $config = $coreModule | Get-Config ''
+        # Import Config module explicitly
+        $configPath = Join-Path $srcDir 'Config\Config.psm1'
+        $configMod = Import-Module -Name $configPath -PassThru -Force
+        & $configMod Initialize-Config
+        $config = & $configMod Get-Config ''
         if ($config -and $config.application) {
             $tests += @{ Name = 'Configuration Loading'; Result = 'PASS'; Detail = "Version: $($config.application.version)" }
             $passed++
@@ -133,8 +152,8 @@ function Run-Test {
     try {
         $loggerPath = Join-Path $srcDir 'Logging\Logger.psm1'
         $logger = Import-Module -Name $loggerPath -PassThru -Force
-        $logger | Initialize-Logger -LogToConsole $VerboseOutput
-        $logger | Write-Info "Logger test message" -Module 'Test'
+        & $logger Initialize-Logger -LogToConsole $VerboseOutput
+        & $logger Write-Info "Logger test message" -Module 'Test'
         $tests += @{ Name = 'Logger Initialization'; Result = 'PASS'; Detail = 'Logger functional' }
         $passed++
     }
@@ -147,9 +166,10 @@ function Run-Test {
     try {
         $gdPath = Join-Path $srcDir 'GameDetection\GameDetection.psm1'
         $gd = Import-Module -Name $gdPath -PassThru -Force
-        $gd | Initialize-GameDetection
-        $games = $gd | Get-RunningGames
-        $tests += @{ Name = 'Game Detection'; Result = 'PASS'; Detail = "Found $($games.Count) potential games" }
+        & $gd Initialize-GameDetection
+        $games = & $gd Get-RunningGames
+        $count = if ($games -is [array]) { $games.Count } elseif ($null -eq $games) { 0 } else { 1 }
+        $tests += @{ Name = 'Game Detection'; Result = 'PASS'; Detail = "Found $count potential games" }
         $passed++
     }
     catch {
@@ -161,10 +181,10 @@ function Run-Test {
     try {
         $monPath = Join-Path $srcDir 'Monitoring\SystemMonitor.psm1'
         $mon = Import-Module -Name $monPath -PassThru -Force
-        $mon | Initialize-Monitoring
-        $cpu = $mon | Get-CpuUsage
-        $ram = $mon | Get-RamUsage
-        $gpu = $mon | Get-GpuUsage
+        & $mon Initialize-Monitoring
+        $cpu = & $mon Get-CpuUsage
+        $ram = & $mon Get-RamUsage
+        $gpu = & $mon Get-GpuUsage
         $tests += @{ Name = 'System Monitoring'; Result = 'PASS'; Detail = "CPU: $cpu%, RAM: $ram%, GPU: $gpu%" }
         $passed++
     }
@@ -177,7 +197,7 @@ function Run-Test {
     try {
         $optPath = Join-Path $srcDir 'Optimization\Optimizer.psm1'
         $opt = Import-Module -Name $optPath -PassThru -Force
-        $opt | Initialize-Optimizer
+        & $opt Initialize-Optimizer
         $tests += @{ Name = 'Optimizer'; Result = 'PASS'; Detail = 'Optimizer initialized' }
         $passed++
     }
@@ -188,11 +208,11 @@ function Run-Test {
 
     # Test 6: Core Initialization
     try {
-        if ($coreModule | Initialize-Core) {
-            $state = $coreModule | Get-AppState
+        if (& $coreModule Initialize-Core) {
+            $state = & $coreModule Get-AppState
             $tests += @{ Name = 'Core Initialization'; Result = 'PASS'; Detail = "State: $state" }
             $passed++
-            $coreModule | Stop-Core
+            & $coreModule Stop-Core
         }
         else {
             $tests += @{ Name = 'Core Initialization'; Result = 'FAIL'; Detail = 'Initialize-Core returned false' }
@@ -252,10 +272,10 @@ function Run-Status {
     Write-Host "=========================" -ForegroundColor Cyan
 
     try {
-        if ($coreModule | Initialize-Core) {
-            $state = $coreModule | Get-AppState
-            $uptime = $coreModule | Get-Uptime
-            $game = $coreModule | Get-DetectedGame
+        if (& $coreModule Initialize-Core) {
+            $state = & $coreModule Get-AppState
+            $uptime = & $coreModule Get-Uptime
+            $game = & $coreModule Get-DetectedGame
 
             Write-Host "State: $state"
             Write-Host "Uptime: $($uptime.ToString('hh\:mm\:ss'))"
@@ -273,8 +293,8 @@ function Run-Status {
             try {
                 $monPath = Join-Path $srcDir 'Monitoring\SystemMonitor.psm1'
                 $mon = Import-Module -Name $monPath -PassThru -Force
-                $mon | Initialize-Monitoring
-                $metrics = $mon | Get-CurrentMetrics
+                & $mon Initialize-Monitoring
+                $metrics = & $mon Get-CurrentMetrics
             }
             catch { }
 
@@ -285,7 +305,7 @@ function Run-Status {
                 Write-Host "Background Processes: $($metrics.BackgroundProcessCount)"
             }
 
-            $coreModule | Stop-Core
+            & $coreModule Stop-Core
         }
         else {
             Write-Host "Application not running" -ForegroundColor Yellow
@@ -297,6 +317,7 @@ function Run-Status {
 }
 
 # Main execution
+$exitCode = 0
 try {
     switch ($command) {
         'run' {
@@ -307,21 +328,21 @@ try {
             Write-Host "Press Ctrl+C to stop" -ForegroundColor Gray
 
             # Initialize and start core
-            if ($coreModule | Initialize-Core) {
-                $coreModule | Start-Core
+            if (& $coreModule Initialize-Core) {
+                & $coreModule Start-Core
             }
             else {
                 Write-Error "Failed to initialize core"
-                exit 1
+                $exitCode = 1
             }
         }
         'install' { Run-Install }
         'uninstall' { Run-Uninstall }
-        'test' { $result = Run-Test -VerboseOutput $Verbose; exit (if ($result) { 0 } else { 1 }) }
+        'test' { $result = Run-Test -VerboseOutput $VerboseOutput; if (-not $result) { $exitCode = 1 } }
         'status' { Run-Status }
         default {
             Show-Help
-            exit 1
+            $exitCode = 1
         }
     }
 }
@@ -331,15 +352,16 @@ catch {
         exit 0
     }
     Write-Error "Fatal error: $($_.Exception.Message)"
-    if ($Debug) {
+    if ($DebugOutput) {
         Write-Error $_.ScriptStackTrace
     }
-    exit 1
+    $exitCode = 1
 }
 finally {
     # Ensure cleanup
     try {
-        $coreModule | Stop-Core
+        & $coreModule Stop-Core
     }
     catch { }
+    exit $exitCode
 }

@@ -77,7 +77,7 @@ function Initialize-Monitoring {
         $script:configModule = Import-Module -Name $configPath -PassThru -Force -ErrorAction Stop
 
         $loggerPath = Join-Path $PSScriptRoot '..\Logging\Logger.psm1'
-        $script:loggerModule = Import-Module -Name $loggerPath -PassThru -Force -ErrorAction Stop
+        Import-Module -Name $loggerPath -Force -ErrorAction Stop
 
         # Load configuration
         $script:cpuCheckInterval = $script:configModule | Get-Config 'monitoring.cpuCheckIntervalSeconds'
@@ -92,30 +92,36 @@ function Initialize-Monitoring {
         $script:enableGpuMonitoring = $script:configModule | Get-Config 'monitoring.enableGpuMonitoring'
         $script:gpuMonitoringMethod = $script:configModule | Get-Config 'monitoring.gpuMonitoringMethod'
 
-        # Initialize CPU counter for more accurate readings
+        # Initialize CPU counter for more accurate readings (lighter than WMI)
         try {
             $script:cpuCounter = Get-Counter '\Processor(_Total)\% Processor Time' -ErrorAction SilentlyContinue
         }
         catch {
-            $script:loggerModule | Write-Warning "Performance counters not available, using WMI for CPU" -Module 'Monitoring'
+            Write-Warning "Performance counters not available" -Module 'Monitoring'
         }
 
-        # Get total RAM
-        $script:cachedMetrics.RamTotalGB = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1)
+        # Get total RAM once at startup (single WMI call)
+        try {
+            $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction SilentlyContinue
+            if ($cs) {
+                $script:cachedMetrics.RamTotalGB = [math]::Round($cs.TotalPhysicalMemory / 1GB, 1)
+            }
+        }
+        catch {
+            $script:cachedMetrics.RamTotalGB = 0
+        }
 
-        $script:loggerModule | Write-Info "System monitoring initialized" -Module 'Monitoring'
-        $script:loggerModule | Write-Debug "Total RAM: $($script:cachedMetrics.RamTotalGB) GB" -Module 'Monitoring'
-        $script:loggerModule | Write-Debug "GPU monitoring: $($script:enableGpuMonitoring) (method: $script:gpuMonitoringMethod)" -Module 'Monitoring'
+        Write-Info "System monitoring initialized" -Module 'Monitoring'
+        Write-Debug "Total RAM: $($script:cachedMetrics.RamTotalGB) GB" -Module 'Monitoring'
+        Write-Debug "GPU monitoring: $($script:enableGpuMonitoring) (method: $script:gpuMonitoringMethod)" -Module 'Monitoring'
 
         $script:initialized = $true
     }
     catch {
-        if ($script:loggerModule) {
-            $script:loggerModule | Write-ErrorLog "Monitoring initialization failed: $($_.Exception.Message)" -Module 'Monitoring' -Exception $_
-        }
+        Write-ErrorLog "Monitoring initialization failed: $($_.Exception.Message)" -Module 'Monitoring' -Exception $_
         throw
     }
-}
+}
 
 function On-GamingModeStarted {
     param (
@@ -132,7 +138,7 @@ function On-GamingModeStarted {
 #>
     $script:inGamingMode = $true
     $script:currentGameProcess = $GameProcess
-    $script:loggerModule | Write-Info "Monitoring: Gaming Mode started for $($GameProcess.ProcessName) - PASSIVE MODE" -Module 'Monitoring'
+    Write-Info "Monitoring: Gaming Mode started for $($GameProcess.ProcessName) - PASSIVE MODE" -Module 'Monitoring'
 
     # DO NOTHING - No WMI queries, no counters, no process enumeration
     # This prevents anti-cheat interference (Vanguard VAN-81, etc.)
@@ -146,7 +152,7 @@ function On-GamingModeEnded {
 #>
     $script:inGamingMode = $false
     $script:currentGameProcess = $null
-    $script:loggerModule | Write-Info "Monitoring: Gaming Mode ended" -Module 'Monitoring'
+    Write-Info "Monitoring: Gaming Mode ended" -Module 'Monitoring'
 }
 
 function Invoke-IdleMonitoring {
@@ -168,14 +174,17 @@ function Invoke-IdleMonitoring {
         $script:lastRamCheck = $now
     }
 
-    # GPU check
+    # GPU check (only if enabled)
     if ($script:enableGpuMonitoring -and ($null -eq $script:lastGpuCheck -or ($now - $script:lastGpuCheck).TotalSeconds -ge $script:idleGpuCheckInterval)) {
         Update-GpuMetric
         $script:lastGpuCheck = $now
     }
 
+    # Background process count REMOVED - enumerates all processes, causes overhead
+    # Update-BackgroundProcessCount
+
     $script:cachedMetrics.Timestamp = $now
-}
+}
 
 function Invoke-GamingMonitoring {
 <#
@@ -195,16 +204,10 @@ function Update-CpuMetric {
                 $script:cachedMetrics.CpuUsage = [math]::Round($counter.CounterSamples[0].CookedValue, 1)
             }
         }
-        else {
-            # Fallback to WMI
-            $cpu = Get-CimInstance Win32_Processor -ErrorAction SilentlyContinue
-            if ($cpu) {
-                $script:cachedMetrics.CpuUsage = [math]::Round(($cpu | Measure-Object -Property LoadPercentage -Average).Average, 1)
-            }
-        }
+        # No WMI fallback - if perf counter fails, keep last value
     }
     catch {
-        $script:loggerModule | Write-Debug "CPU metric update failed: $($_.Exception.Message)" -Module 'Monitoring'
+        Write-Debug "CPU metric update failed: $($_.Exception.Message)" -Module 'Monitoring'
     }
 }
 
@@ -220,11 +223,17 @@ function Update-RamMetric {
         }
     }
     catch {
-        $script:loggerModule | Write-Debug "RAM metric update failed: $($_.Exception.Message)" -Module 'Monitoring'
+        Write-Debug "RAM metric update failed: $($_.Exception.Message)" -Module 'Monitoring'
     }
 }
 
 function Update-GpuMetric {
+    # GPU monitoring is disabled by default and optional
+    # Only run if explicitly enabled in config
+    if (-not $script:enableGpuMonitoring) {
+        return
+    }
+
     try {
         switch ($script:gpuMonitoringMethod) {
             'wmi' {
@@ -239,7 +248,7 @@ function Update-GpuMetric {
         }
     }
     catch {
-        $script:loggerModule | Write-Debug "GPU metric update failed: $($_.Exception.Message)" -Module 'Monitoring'
+        Write-Debug "GPU metric update failed: $($_.Exception.Message)" -Module 'Monitoring'
         $script:cachedMetrics.GpuUsage = 0
         $script:cachedMetrics.GpuMemoryUsage = 0
         $script:cachedMetrics.GpuMemoryTotal = 0
@@ -247,22 +256,20 @@ function Update-GpuMetric {
 }
 
 function Update-GpuMetricWmi {
-    # Try Win32_VideoController for basic GPU info
-    $gpus = Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue
-    if ($gpus) {
-        # For integrated graphics, we can't easily get usage %
-        # Just report memory if available
-        foreach ($gpu in $gpus) {
-            if ($gpu.AdapterRAM) {
-                $script:cachedMetrics.GpuMemoryTotal = [math]::Round($gpu.AdapterRAM / 1GB, 2)
-                # No reliable way to get current GPU memory usage via WMI
-                $script:cachedMetrics.GpuMemoryUsage = 0
-                break
+    # Try Win32_VideoController for basic GPU info (single query, cached)
+    if ($script:cachedMetrics.GpuMemoryTotal -eq 0) {
+        $gpus = Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue
+        if ($gpus) {
+            foreach ($gpu in $gpus) {
+                if ($gpu.AdapterRAM) {
+                    $script:cachedMetrics.GpuMemoryTotal = [math]::Round($gpu.AdapterRAM / 1GB, 2)
+                    break
+                }
             }
         }
     }
 
-    # Try to get GPU usage from performance counters (if available)
+    # Try to get GPU usage from performance counters (lightweight)
     try {
         $gpuCounter = Get-Counter '\GPU Engine(*)\Utilization Percentage' -ErrorAction SilentlyContinue
         if ($gpuCounter -and $gpuCounter.CounterSamples.Count -gt 0) {
@@ -276,43 +283,26 @@ function Update-GpuMetricWmi {
 }
 
 function Update-GpuMetricCim {
-    # More modern CIM approach for GPU monitoring
-    try {
-        # Query GPU adapters
-        $adapters = Get-CimInstance -Namespace 'root\cimv2' -ClassName 'Win32_VideoController' -ErrorAction SilentlyContinue
-        if ($adapters) {
-            foreach ($adapter in $adapters) {
-                if ($adapter.AdapterRAM) {
-                    $script:cachedMetrics.GpuMemoryTotal = [math]::Round($adapter.AdapterRAM / 1GB, 2)
-                    break
+    # Only query GPU memory total once
+    if ($script:cachedMetrics.GpuMemoryTotal -eq 0) {
+        try {
+            $adapters = Get-CimInstance -Namespace 'root\cimv2' -ClassName 'Win32_VideoController' -ErrorAction SilentlyContinue
+            if ($adapters) {
+                foreach ($adapter in $adapters) {
+                    if ($adapter.AdapterRAM) {
+                        $script:cachedMetrics.GpuMemoryTotal = [math]::Round($adapter.AdapterRAM / 1GB, 2)
+                        break
+                    }
                 }
             }
         }
+        catch {
+            # Silently fail - GPU monitoring is optional
+        }
     }
-    catch {
-        # Silently fail - GPU monitoring is optional
-    }
-}
+}
 
-function Update-BackgroundProcessCount {
-    try {
-        $processes = Get-Process -ErrorAction SilentlyContinue
-        $count = 0
-        foreach ($proc in $processes) {
-            try {
-                # Count non-system, non-critical background processes
-                if ($proc.SessionId -eq 1 -and $proc.MainWindowTitle -eq '') {
-                    $count++
-                }
-            }
-            catch { }
-        }
-        $script:cachedMetrics.BackgroundProcessCount = $count
-    }
-    catch {
-        $script:cachedMetrics.BackgroundProcessCount = 0
-    }
-}
+
 
 function Get-CurrentMetrics {
 <#
@@ -380,7 +370,19 @@ function Cleanup-Monitoring {
     $script:cpuCounter = $null
     $script:initialized = $false
 
-    if ($script:loggerModule) {
-        $script:loggerModule | Write-Info "Monitoring cleaned up" -Module 'Monitoring'
-    }
+    Write-Info "Monitoring cleaned up" -Module 'Monitoring'
 }
+
+Export-ModuleMember -Function @(
+    'Initialize-Monitoring',
+    'On-GamingModeStarted',
+    'On-GamingModeEnded',
+    'Invoke-IdleMonitoring',
+    'Invoke-GamingMonitoring',
+    'Get-CurrentMetrics',
+    'Get-CpuUsage',
+    'Get-RamUsage',
+    'Get-GpuUsage',
+    'Get-BackgroundProcessCount',
+    'Cleanup-Monitoring'
+)

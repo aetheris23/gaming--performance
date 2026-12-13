@@ -1,11 +1,11 @@
 ; Gaming Performance - Inno Setup Script
 ; Compile with Inno Setup 7+
 ; 
-; This installer deploys Gaming Performance v1.1.0
+; This installer deploys Gaming Performance v1.2.0
 ; Universal pre-game optimizer for all games (Steam, Epic, Emulators, Android)
 
 #define MyAppName "Gaming Performance"
-#define MyAppVersion "1.1.0"
+#define MyAppVersion "1.2.0"
 #define MyAppPublisher "Gaming Performance Team"
 #define MyAppURL "https://github.com/aetheris23/gaming--performance"
 #define MyAppExeName "GamingPerformance.ps1"

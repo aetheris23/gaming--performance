@@ -1,0 +1,544 @@
+﻿[2026-12-13 19:58:06.530] [Info] [Logger] Logger initialized
+[2026-12-13 20:00:11.074] [Info] [Logger] Logger initialized
+[2026-12-13 20:00:11.099] [Info] [Test] Test message
+[2026-12-13 20:01:56.375] [Info] [Logger] Logger initialized
+[2026-12-13 20:01:56.566] [Info] [Logger] Logger initialized
+[2026-12-13 20:04:50.982] [Info] [Logger] Logger initialized
+[2026-12-13 20:04:51.267] [Info] [Logger] Logger initialized
+[2026-12-13 20:04:51.282] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:04:51.297] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:04:51.301] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:07:23.066] [Info] [Logger] Logger initialized
+[2026-12-13 20:07:23.244] [Info] [Logger] Logger initialized
+[2026-12-13 20:07:23.252] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:07:23.257] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:07:23.263] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:08:49.868] [Info] [Logger] Logger initialized
+[2026-12-13 20:08:50.035] [Info] [Logger] Logger initialized
+[2026-12-13 20:08:50.046] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:08:50.052] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:08:50.052] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:12:59.976] [Info] [Logger] Logger initialized
+[2026-12-13 20:13:00.158] [Info] [Logger] Logger initialized
+[2026-12-13 20:13:00.158] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:13:00.171] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:13:00.171] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:14:55.654] [Info] [Logger] Logger initialized
+[2026-12-13 20:14:55.794] [Info] [Logger] Logger initialized
+[2026-12-13 20:14:55.806] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:14:55.808] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:14:55.821] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:14:55.932] [Info] [Logger] Logger initialized
+[2026-12-13 20:14:55.947] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:14:55.962] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:26:03.095] [Info] [Logger] Logger initialized
+[2026-12-13 20:26:03.236] [Info] [Logger] Logger initialized
+[2026-12-13 20:26:03.236] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:26:03.246] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:26:03.246] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:26:03.365] [Info] [Logger] Logger initialized
+[2026-12-13 20:26:03.381] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:26:03.388] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:26:04.998] [Info] [Logger] Logger initialized
+[2026-12-13 20:26:04.998] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:26:05.104] [Info] [Logger] Logger initialized
+[2026-12-13 20:26:05.104] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:26:05.104] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:26:05.175] [Info] [Logger] Logger initialized
+[2026-12-13 20:26:05.175] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 20:26:05.238] [Info] [Logger] Logger initialized
+[2026-12-13 20:26:05.238] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 20:26:05.247] [Info] [Core] Core initialized successfully
+[2026-12-13 20:28:06.214] [Info] [Logger] Logger initialized
+[2026-12-13 20:31:01.589] [Info] [Logger] Logger initialized
+[2026-12-13 20:31:01.700] [Info] [Logger] Logger initialized
+[2026-12-13 20:31:01.710] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:31:01.710] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:31:01.710] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:31:01.846] [Info] [Logger] Logger initialized
+[2026-12-13 20:31:01.852] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:31:01.862] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:31:03.437] [Info] [Logger] Logger initialized
+[2026-12-13 20:31:03.445] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:31:03.540] [Info] [Logger] Logger initialized
+[2026-12-13 20:31:05.315] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:31:05.325] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:31:05.413] [Info] [Logger] Logger initialized
+[2026-12-13 20:31:05.413] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 20:31:05.480] [Info] [Logger] Logger initialized
+[2026-12-13 20:31:05.485] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 20:31:05.485] [Info] [Core] Core initialized successfully
+[2026-12-13 20:31:05.497] [Info] [Core] Starting main loop
+[2026-12-13 20:31:05.543] [Info] [Core] Shutting down Gaming Performance
+[2026-12-13 20:31:05.547] [Info] [GameDetection] Game detection cleaned up
+[2026-12-13 20:31:05.552] [Info] [Monitoring] Monitoring cleaned up
+[2026-12-13 20:31:05.552] [Info] [Optimizer] Optimizer cleaned up
+[2026-12-13 20:31:05.558] [Info] [ProcessManager] Process manager cleaned up
+[2026-12-13 20:31:05.558] [Info] [NetworkOptimizer] NetworkOptimizer: Gaming Mode ended - restoring network settings
+[2026-12-13 20:31:05.746] [Info] [NetworkOptimizer] TCP/IP settings restored
+[2026-12-13 20:31:05.765] [Info] [NetworkOptimizer] Network adapter settings restored
+[2026-12-13 20:31:06.261] [Info] [NetworkOptimizer] QoS/DSCP policies removed
+[2026-12-13 20:31:06.277] [Info] [NetworkOptimizer] Network settings restored
+[2026-12-13 20:31:06.277] [Info] [NetworkOptimizer] Network optimizer cleaned up
+[2026-12-13 20:31:06.287] [Info] [Core] Uptime: 00:00:04.6634271
+[2026-12-13 20:31:06.287] [Info] [Core] Shutdown complete
+[2026-12-13 20:33:51.605] [Info] [Logger] Logger initialized
+[2026-12-13 20:33:51.725] [Info] [Logger] Logger initialized
+[2026-12-13 20:33:51.736] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:33:51.736] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:33:51.752] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:33:51.867] [Info] [Logger] Logger initialized
+[2026-12-13 20:33:51.886] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:33:51.888] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:33:53.446] [Info] [Logger] Logger initialized
+[2026-12-13 20:33:53.460] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:33:53.565] [Info] [Logger] Logger initialized
+[2026-12-13 20:33:53.566] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:33:53.567] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:33:53.626] [Info] [Logger] Logger initialized
+[2026-12-13 20:33:53.626] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 20:33:53.694] [Info] [Logger] Logger initialized
+[2026-12-13 20:33:53.694] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 20:33:53.703] [Info] [Core] Core initialized successfully
+[2026-12-13 20:33:53.703] [Info] [Core] Starting main loop
+[2026-12-13 20:33:55.085] [Info] [Core] Shutting down Gaming Performance
+[2026-12-13 20:33:55.939] [Info] [GameDetection] Game detection cleaned up
+[2026-12-13 20:33:55.939] [Info] [Monitoring] Monitoring cleaned up
+[2026-12-13 20:33:55.939] [Info] [Optimizer] Optimizer cleaned up
+[2026-12-13 20:33:55.939] [Info] [ProcessManager] Process manager cleaned up
+[2026-12-13 20:33:55.955] [Info] [NetworkOptimizer] NetworkOptimizer: Gaming Mode ended - restoring network settings
+[2026-12-13 20:33:56.078] [Info] [NetworkOptimizer] TCP/IP settings restored
+[2026-12-13 20:33:56.090] [Info] [NetworkOptimizer] Network adapter settings restored
+[2026-12-13 20:33:56.548] [Info] [NetworkOptimizer] QoS/DSCP policies removed
+[2026-12-13 20:33:56.548] [Info] [NetworkOptimizer] Network settings restored
+[2026-12-13 20:33:56.548] [Info] [NetworkOptimizer] Network optimizer cleaned up
+[2026-12-13 20:33:56.548] [Info] [Core] Uptime: 00:00:04.9033086
+[2026-12-13 20:33:56.548] [Info] [Core] Shutdown complete
+[2026-12-13 20:36:31.104] [Info] [Logger] Logger initialized
+[2026-12-13 20:36:31.213] [Info] [Logger] Logger initialized
+[2026-12-13 20:36:31.225] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:36:31.232] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:36:31.232] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:36:31.403] [Info] [Logger] Logger initialized
+[2026-12-13 20:36:31.407] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:36:31.407] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:36:32.966] [Info] [Logger] Logger initialized
+[2026-12-13 20:36:32.966] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:36:33.076] [Info] [Logger] Logger initialized
+[2026-12-13 20:36:33.076] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:36:33.086] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:36:33.145] [Info] [Logger] Logger initialized
+[2026-12-13 20:36:33.145] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 20:36:33.213] [Info] [Logger] Logger initialized
+[2026-12-13 20:36:33.213] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 20:36:33.213] [Info] [Core] Core initialized successfully
+[2026-12-13 20:36:33.213] [Info] [Core] Starting main loop
+[2026-12-13 20:41:26.886] [Info] [Logger] Logger initialized
+[2026-12-13 20:41:27.017] [Info] [Logger] Logger initialized
+[2026-12-13 20:41:27.023] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:41:27.023] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:41:27.037] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:41:27.150] [Info] [Logger] Logger initialized
+[2026-12-13 20:41:27.157] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:41:27.166] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:41:28.737] [Info] [Logger] Logger initialized
+[2026-12-13 20:41:28.752] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:41:28.858] [Info] [Logger] Logger initialized
+[2026-12-13 20:41:28.861] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:41:28.861] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:41:28.928] [Info] [Logger] Logger initialized
+[2026-12-13 20:41:28.934] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 20:41:29.004] [Info] [Logger] Logger initialized
+[2026-12-13 20:41:29.005] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 20:41:29.009] [Info] [Core] Core initialized successfully
+[2026-12-13 20:41:29.009] [Info] [Core] Starting main loop
+[2026-12-13 20:49:30.500] [Info] [Logger] Logger initialized
+[2026-12-13 20:49:30.615] [Info] [Logger] Logger initialized
+[2026-12-13 20:49:30.706] [Info] [Logger] Logger initialized
+[2026-12-13 20:49:30.706] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:49:30.716] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:49:32.373] [Info] [Logger] Logger initialized
+[2026-12-13 20:49:32.376] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:49:33.682] [Info] [Logger] Logger initialized
+[2026-12-13 20:49:33.685] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:49:33.687] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:49:33.742] [Info] [Logger] Logger initialized
+[2026-12-13 20:49:33.744] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:49:33.749] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:49:33.749] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:49:33.849] [Info] [Logger] Logger initialized
+[2026-12-13 20:49:33.849] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:49:33.849] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:49:34.926] [Info] [Logger] Logger initialized
+[2026-12-13 20:49:34.930] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:49:34.990] [Info] [Logger] Logger initialized
+[2026-12-13 20:49:34.990] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:49:35.009] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:49:35.090] [Info] [Logger] Logger initialized
+[2026-12-13 20:49:35.090] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 20:49:35.165] [Info] [Logger] Logger initialized
+[2026-12-13 20:49:35.166] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 20:49:35.166] [Info] [Core] Core initialized successfully
+[2026-12-13 20:49:35.178] [Info] [Core] Shutting down Gaming Performance
+[2026-12-13 20:49:35.178] [Info] [GameDetection] Game detection cleaned up
+[2026-12-13 20:49:35.186] [Info] [Monitoring] Monitoring cleaned up
+[2026-12-13 20:49:35.186] [Info] [Optimizer] Optimizer cleaned up
+[2026-12-13 20:49:35.190] [Info] [ProcessManager] Process manager cleaned up
+[2026-12-13 20:49:35.190] [Info] [NetworkOptimizer] NetworkOptimizer: Gaming Mode ended - restoring network settings
+[2026-12-13 20:49:35.313] [Info] [NetworkOptimizer] TCP/IP settings restored
+[2026-12-13 20:49:35.345] [Info] [NetworkOptimizer] Network adapter settings restored
+[2026-12-13 20:49:35.796] [Info] [NetworkOptimizer] QoS/DSCP policies removed
+[2026-12-13 20:49:35.796] [Info] [NetworkOptimizer] Network settings restored
+[2026-12-13 20:49:35.796] [Info] [NetworkOptimizer] Network optimizer cleaned up
+[2026-12-13 20:49:35.806] [Info] [Core] Uptime: 00:00:05.2627481
+[2026-12-13 20:49:35.813] [Info] [Core] Shutdown complete
+[2026-12-13 20:53:00.756] [Info] [Logger] Logger initialized
+[2026-12-13 20:53:00.890] [Info] [Logger] Logger initialized
+[2026-12-13 20:53:00.912] [Info] [Test] Logger test message
+[2026-12-13 20:53:00.989] [Info] [Logger] Logger initialized
+[2026-12-13 20:53:01.005] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:53:01.013] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:53:02.772] [Info] [Logger] Logger initialized
+[2026-12-13 20:53:02.772] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:53:04.046] [Info] [Logger] Logger initialized
+[2026-12-13 20:53:04.046] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:53:04.053] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:53:04.109] [Info] [Logger] Logger initialized
+[2026-12-13 20:53:04.113] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:53:04.113] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:53:04.113] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:53:04.212] [Info] [Logger] Logger initialized
+[2026-12-13 20:53:04.228] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:53:04.228] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:53:05.313] [Info] [Logger] Logger initialized
+[2026-12-13 20:53:05.320] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:53:05.384] [Info] [Logger] Logger initialized
+[2026-12-13 20:53:05.387] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:53:05.387] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:53:05.465] [Info] [Logger] Logger initialized
+[2026-12-13 20:53:05.465] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 20:53:05.526] [Info] [Logger] Logger initialized
+[2026-12-13 20:53:05.526] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 20:53:05.541] [Info] [Core] Core initialized successfully
+[2026-12-13 20:53:05.550] [Info] [Core] Shutting down Gaming Performance
+[2026-12-13 20:53:05.555] [Info] [GameDetection] Game detection cleaned up
+[2026-12-13 20:53:05.555] [Info] [Monitoring] Monitoring cleaned up
+[2026-12-13 20:53:05.555] [Info] [Optimizer] Optimizer cleaned up
+[2026-12-13 20:53:05.555] [Info] [ProcessManager] Process manager cleaned up
+[2026-12-13 20:53:05.567] [Info] [NetworkOptimizer] NetworkOptimizer: Gaming Mode ended - restoring network settings
+[2026-12-13 20:53:05.777] [Info] [NetworkOptimizer] TCP/IP settings restored
+[2026-12-13 20:53:05.805] [Info] [NetworkOptimizer] Network adapter settings restored
+[2026-12-13 20:53:06.275] [Info] [NetworkOptimizer] QoS/DSCP policies removed
+[2026-12-13 20:53:06.277] [Info] [NetworkOptimizer] Network settings restored
+[2026-12-13 20:53:06.277] [Info] [NetworkOptimizer] Network optimizer cleaned up
+[2026-12-13 20:53:06.290] [Info] [Core] Uptime: 00:00:05.4780677
+[2026-12-13 20:53:06.290] [Info] [Core] Shutdown complete
+[2026-12-13 20:55:12.260] [Info] [Logger] Logger initialized
+[2026-12-13 20:55:12.386] [Info] [Logger] Logger initialized
+[2026-12-13 20:55:12.391] [Info] [Test] Logger test message
+[2026-12-13 20:55:12.462] [Info] [Logger] Logger initialized
+[2026-12-13 20:55:12.462] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:55:12.474] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:55:14.110] [Info] [Logger] Logger initialized
+[2026-12-13 20:55:14.110] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:55:15.586] [Info] [Logger] Logger initialized
+[2026-12-13 20:55:15.586] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:55:15.596] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:55:15.662] [Info] [Logger] Logger initialized
+[2026-12-13 20:55:15.662] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:55:15.670] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:55:15.670] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:55:15.806] [Info] [Logger] Logger initialized
+[2026-12-13 20:55:15.806] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:55:15.806] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:55:17.011] [Info] [Logger] Logger initialized
+[2026-12-13 20:55:17.011] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:55:17.087] [Info] [Logger] Logger initialized
+[2026-12-13 20:55:17.087] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:55:17.087] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:55:17.184] [Info] [Logger] Logger initialized
+[2026-12-13 20:55:17.187] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 20:55:17.246] [Info] [Logger] Logger initialized
+[2026-12-13 20:55:17.255] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 20:55:17.260] [Info] [Core] Core initialized successfully
+[2026-12-13 20:55:17.260] [Info] [Core] Shutting down Gaming Performance
+[2026-12-13 20:55:17.272] [Info] [GameDetection] Game detection cleaned up
+[2026-12-13 20:55:17.272] [Info] [Monitoring] Monitoring cleaned up
+[2026-12-13 20:55:17.272] [Info] [Optimizer] Optimizer cleaned up
+[2026-12-13 20:55:17.272] [Info] [ProcessManager] Process manager cleaned up
+[2026-12-13 20:55:17.272] [Info] [NetworkOptimizer] NetworkOptimizer: Gaming Mode ended - restoring network settings
+[2026-12-13 20:55:17.395] [Info] [NetworkOptimizer] TCP/IP settings restored
+[2026-12-13 20:55:17.421] [Info] [NetworkOptimizer] Network adapter settings restored
+[2026-12-13 20:55:17.870] [Info] [NetworkOptimizer] QoS/DSCP policies removed
+[2026-12-13 20:55:17.870] [Info] [NetworkOptimizer] Network settings restored
+[2026-12-13 20:55:17.882] [Info] [NetworkOptimizer] Network optimizer cleaned up
+[2026-12-13 20:55:17.912] [Info] [Core] Uptime: 00:00:05.5932620
+[2026-12-13 20:55:17.912] [Info] [Core] Shutdown complete
+[2026-12-13 20:58:52.771] [Info] [Logger] Logger initialized
+[2026-12-13 20:58:52.922] [Info] [Logger] Logger initialized
+[2026-12-13 20:58:52.934] [Info] [Test] Logger test message
+[2026-12-13 20:58:53.011] [Info] [Logger] Logger initialized
+[2026-12-13 20:58:53.011] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:58:53.034] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:58:54.727] [Info] [Logger] Logger initialized
+[2026-12-13 20:58:54.738] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:58:55.982] [Info] [Logger] Logger initialized
+[2026-12-13 20:58:55.982] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:58:55.998] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:58:56.046] [Info] [Logger] Logger initialized
+[2026-12-13 20:58:56.058] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:58:56.059] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:58:56.059] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:58:56.165] [Info] [Logger] Logger initialized
+[2026-12-13 20:58:56.165] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:58:56.174] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:58:57.254] [Info] [Logger] Logger initialized
+[2026-12-13 20:58:57.270] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:58:57.330] [Info] [Logger] Logger initialized
+[2026-12-13 20:58:57.330] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:58:57.330] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:58:57.407] [Info] [Logger] Logger initialized
+[2026-12-13 20:58:57.407] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 20:58:57.474] [Info] [Logger] Logger initialized
+[2026-12-13 20:58:57.474] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 20:58:57.485] [Info] [Core] Core initialized successfully
+[2026-12-13 20:58:57.489] [Info] [Core] Shutting down Gaming Performance
+[2026-12-13 20:58:57.489] [Info] [GameDetection] Game detection cleaned up
+[2026-12-13 20:58:57.489] [Info] [Monitoring] Monitoring cleaned up
+[2026-12-13 20:58:57.489] [Info] [Optimizer] Optimizer cleaned up
+[2026-12-13 20:58:57.505] [Info] [ProcessManager] Process manager cleaned up
+[2026-12-13 20:58:57.507] [Info] [NetworkOptimizer] NetworkOptimizer: Gaming Mode ended - restoring network settings
+[2026-12-13 20:58:57.616] [Info] [NetworkOptimizer] TCP/IP settings restored
+[2026-12-13 20:58:57.641] [Info] [NetworkOptimizer] Network adapter settings restored
+[2026-12-13 20:58:58.112] [Info] [NetworkOptimizer] QoS/DSCP policies removed
+[2026-12-13 20:58:58.116] [Info] [NetworkOptimizer] Network settings restored
+[2026-12-13 20:58:58.117] [Info] [NetworkOptimizer] Network optimizer cleaned up
+[2026-12-13 20:58:58.127] [Info] [Core] Uptime: 00:00:05.3121437
+[2026-12-13 20:58:58.127] [Info] [Core] Shutdown complete
+[2026-12-13 20:59:17.445] [Info] [Logger] Logger initialized
+[2026-12-13 20:59:17.595] [Info] [Logger] Logger initialized
+[2026-12-13 20:59:17.595] [Info] [Test] Logger test message
+[2026-12-13 20:59:17.686] [Info] [Logger] Logger initialized
+[2026-12-13 20:59:17.690] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:59:17.696] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:59:19.378] [Info] [Logger] Logger initialized
+[2026-12-13 20:59:19.378] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:59:20.624] [Info] [Logger] Logger initialized
+[2026-12-13 20:59:20.632] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:59:20.632] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:59:20.693] [Info] [Logger] Logger initialized
+[2026-12-13 20:59:20.693] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 20:59:20.703] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 20:59:20.703] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 20:59:20.806] [Info] [Logger] Logger initialized
+[2026-12-13 20:59:20.806] [Info] [GameDetection] Game detection initialized
+[2026-12-13 20:59:20.811] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 20:59:21.891] [Info] [Logger] Logger initialized
+[2026-12-13 20:59:21.891] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 20:59:21.947] [Info] [Logger] Logger initialized
+[2026-12-13 20:59:21.967] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 20:59:21.968] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 20:59:22.048] [Info] [Logger] Logger initialized
+[2026-12-13 20:59:22.048] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 20:59:22.126] [Info] [Logger] Logger initialized
+[2026-12-13 20:59:22.126] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 20:59:22.126] [Info] [Core] Core initialized successfully
+[2026-12-13 20:59:22.126] [Info] [Core] Shutting down Gaming Performance
+[2026-12-13 20:59:22.144] [Info] [GameDetection] Game detection cleaned up
+[2026-12-13 20:59:22.144] [Info] [Monitoring] Monitoring cleaned up
+[2026-12-13 20:59:22.150] [Info] [Optimizer] Optimizer cleaned up
+[2026-12-13 20:59:22.150] [Info] [ProcessManager] Process manager cleaned up
+[2026-12-13 20:59:22.150] [Info] [NetworkOptimizer] NetworkOptimizer: Gaming Mode ended - restoring network settings
+[2026-12-13 20:59:22.265] [Info] [NetworkOptimizer] TCP/IP settings restored
+[2026-12-13 20:59:22.282] [Info] [NetworkOptimizer] Network adapter settings restored
+[2026-12-13 20:59:22.686] [Info] [NetworkOptimizer] QoS/DSCP policies removed
+[2026-12-13 20:59:22.698] [Info] [NetworkOptimizer] Network settings restored
+[2026-12-13 20:59:22.698] [Info] [NetworkOptimizer] Network optimizer cleaned up
+[2026-12-13 20:59:22.705] [Info] [Core] Uptime: 00:00:05.2187629
+[2026-12-13 20:59:22.705] [Info] [Core] Shutdown complete
+[2026-12-13 21:00:43.757] [Info] [Logger] Logger initialized
+[2026-12-13 21:00:43.866] [Info] [Logger] Logger initialized
+[2026-12-13 21:00:43.880] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 21:00:43.886] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 21:00:43.892] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 21:00:44.007] [Info] [Logger] Logger initialized
+[2026-12-13 21:00:44.013] [Info] [GameDetection] Game detection initialized
+[2026-12-13 21:00:44.024] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 21:00:45.526] [Info] [Logger] Logger initialized
+[2026-12-13 21:00:45.526] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 21:00:45.632] [Info] [Logger] Logger initialized
+[2026-12-13 21:00:45.632] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 21:00:45.632] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 21:00:45.699] [Info] [Logger] Logger initialized
+[2026-12-13 21:00:45.699] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 21:00:45.766] [Info] [Logger] Logger initialized
+[2026-12-13 21:00:45.769] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 21:00:45.769] [Info] [Core] Core initialized successfully
+[2026-12-13 21:00:45.782] [Info] [Core] Starting main loop
+[2026-12-13 21:02:10.881] [Info] [Logger] Logger initialized
+[2026-12-13 21:02:11.140] [Info] [Logger] Logger initialized
+[2026-12-13 21:02:11.140] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 21:02:11.140] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 21:02:11.156] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 21:02:11.286] [Info] [Logger] Logger initialized
+[2026-12-13 21:02:11.288] [Info] [GameDetection] Game detection initialized
+[2026-12-13 21:02:11.305] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 21:02:12.846] [Info] [Logger] Logger initialized
+[2026-12-13 21:02:12.846] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 21:02:12.965] [Info] [Logger] Logger initialized
+[2026-12-13 21:02:12.967] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 21:02:12.967] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 21:02:13.032] [Info] [Logger] Logger initialized
+[2026-12-13 21:02:13.032] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 21:02:13.093] [Info] [Logger] Logger initialized
+[2026-12-13 21:02:13.093] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 21:02:13.109] [Info] [Core] Core initialized successfully
+[2026-12-13 21:02:14.246] [Info] [Logger] Logger initialized
+[2026-12-13 21:02:14.253] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 21:02:14.277] [Info] [Core] Shutting down Gaming Performance
+[2026-12-13 21:02:14.287] [Info] [GameDetection] Game detection cleaned up
+[2026-12-13 21:02:14.287] [Info] [Monitoring] Monitoring cleaned up
+[2026-12-13 21:02:14.296] [Info] [Optimizer] Optimizer cleaned up
+[2026-12-13 21:02:14.301] [Info] [ProcessManager] Process manager cleaned up
+[2026-12-13 21:02:14.307] [Info] [NetworkOptimizer] NetworkOptimizer: Gaming Mode ended - restoring network settings
+[2026-12-13 21:02:14.428] [Info] [NetworkOptimizer] TCP/IP settings restored
+[2026-12-13 21:02:14.440] [Info] [NetworkOptimizer] Network adapter settings restored
+[2026-12-13 21:02:14.889] [Info] [NetworkOptimizer] QoS/DSCP policies removed
+[2026-12-13 21:02:14.889] [Info] [NetworkOptimizer] Network settings restored
+[2026-12-13 21:02:14.889] [Info] [NetworkOptimizer] Network optimizer cleaned up
+[2026-12-13 21:02:14.889] [Info] [Core] Uptime: 00:00:03.9889395
+[2026-12-13 21:02:14.889] [Info] [Core] Shutdown complete
+[2026-12-13 22:42:52.011] [Info] [Logger] Logger initialized
+[2026-12-13 22:42:52.168] [Info] [Logger] Logger initialized
+[2026-12-13 22:42:52.168] [Info] [Test] Logger test message
+[2026-12-13 22:42:52.245] [Info] [Logger] Logger initialized
+[2026-12-13 22:42:52.245] [Info] [GameDetection] Game detection initialized
+[2026-12-13 22:42:52.273] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 22:42:53.976] [Info] [Logger] Logger initialized
+[2026-12-13 22:42:55.092] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 22:42:56.326] [Info] [Logger] Logger initialized
+[2026-12-13 22:42:56.326] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 22:42:56.344] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 22:42:56.390] [Info] [Logger] Logger initialized
+[2026-12-13 22:42:56.390] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 22:42:56.395] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 22:42:56.403] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 22:42:56.497] [Info] [Logger] Logger initialized
+[2026-12-13 22:42:56.497] [Info] [GameDetection] Game detection initialized
+[2026-12-13 22:42:56.497] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 22:42:57.576] [Info] [Logger] Logger initialized
+[2026-12-13 22:42:57.592] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 22:42:57.646] [Info] [Logger] Logger initialized
+[2026-12-13 22:42:57.652] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 22:42:57.656] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 22:42:57.734] [Info] [Logger] Logger initialized
+[2026-12-13 22:42:57.734] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 22:42:57.805] [Info] [Logger] Logger initialized
+[2026-12-13 22:42:57.806] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 22:42:57.809] [Info] [Core] Core initialized successfully
+[2026-12-13 22:42:57.814] [Info] [Core] Shutting down Gaming Performance
+[2026-12-13 22:42:57.814] [Info] [GameDetection] Game detection cleaned up
+[2026-12-13 22:42:57.814] [Info] [Monitoring] Monitoring cleaned up
+[2026-12-13 22:42:57.829] [Info] [Optimizer] Optimizer cleaned up
+[2026-12-13 22:42:57.829] [Info] [ProcessManager] Process manager cleaned up
+[2026-12-13 22:42:57.834] [Info] [NetworkOptimizer] NetworkOptimizer: Gaming Mode ended - restoring network settings
+[2026-12-13 22:42:57.950] [Info] [NetworkOptimizer] TCP/IP settings restored
+[2026-12-13 22:42:57.967] [Info] [NetworkOptimizer] Network adapter settings restored
+[2026-12-13 22:42:58.439] [Info] [NetworkOptimizer] QoS/DSCP policies removed
+[2026-12-13 22:42:58.439] [Info] [NetworkOptimizer] Network settings restored
+[2026-12-13 22:42:58.445] [Info] [NetworkOptimizer] Network optimizer cleaned up
+[2026-12-13 22:42:58.447] [Info] [Core] Uptime: 00:00:06.4015785
+[2026-12-13 22:42:58.447] [Info] [Core] Shutdown complete
+[2026-12-13 22:43:55.126] [Info] [Logger] Logger initialized
+[2026-12-13 22:43:55.246] [Info] [Logger] Logger initialized
+[2026-12-13 22:43:55.246] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 22:43:55.264] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 22:43:55.264] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 22:43:55.395] [Info] [Logger] Logger initialized
+[2026-12-13 22:43:55.399] [Info] [GameDetection] Game detection initialized
+[2026-12-13 22:43:55.406] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 22:43:56.900] [Info] [Logger] Logger initialized
+[2026-12-13 22:43:56.902] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 22:43:57.006] [Info] [Logger] Logger initialized
+[2026-12-13 22:43:57.006] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 22:43:57.006] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 22:43:57.082] [Info] [Logger] Logger initialized
+[2026-12-13 22:43:57.086] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 22:43:57.133] [Info] [Logger] Logger initialized
+[2026-12-13 22:43:57.133] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 22:43:57.154] [Info] [Core] Core initialized successfully
+[2026-12-13 22:43:58.245] [Info] [Logger] Logger initialized
+[2026-12-13 22:43:58.245] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 22:43:58.317] [Info] [Core] Shutting down Gaming Performance
+[2026-12-13 22:43:58.325] [Info] [GameDetection] Game detection cleaned up
+[2026-12-13 22:43:58.325] [Info] [Monitoring] Monitoring cleaned up
+[2026-12-13 22:43:58.335] [Info] [Optimizer] Optimizer cleaned up
+[2026-12-13 22:43:58.335] [Info] [ProcessManager] Process manager cleaned up
+[2026-12-13 22:43:58.348] [Info] [NetworkOptimizer] NetworkOptimizer: Gaming Mode ended - restoring network settings
+[2026-12-13 22:43:58.470] [Info] [NetworkOptimizer] TCP/IP settings restored
+[2026-12-13 22:43:58.472] [Info] [NetworkOptimizer] Network adapter settings restored
+[2026-12-13 22:43:58.862] [Info] [NetworkOptimizer] QoS/DSCP policies removed
+[2026-12-13 22:43:58.868] [Info] [NetworkOptimizer] Network settings restored
+[2026-12-13 22:43:58.871] [Info] [NetworkOptimizer] Network optimizer cleaned up
+[2026-12-13 22:43:58.872] [Info] [Core] Uptime: 00:00:03.7134617
+[2026-12-13 22:43:58.872] [Info] [Core] Shutdown complete
+[2026-12-13 22:44:56.572] [Info] [Logger] Logger initialized
+[2026-12-13 22:44:56.685] [Info] [Logger] Logger initialized
+[2026-12-13 22:44:56.687] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 22:44:56.687] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 22:44:56.699] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 22:44:56.817] [Info] [Logger] Logger initialized
+[2026-12-13 22:44:56.821] [Info] [GameDetection] Game detection initialized
+[2026-12-13 22:44:56.831] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 22:44:58.324] [Info] [Logger] Logger initialized
+[2026-12-13 22:44:58.326] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 22:44:58.428] [Info] [Logger] Logger initialized
+[2026-12-13 22:44:58.444] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 22:44:58.447] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 22:44:58.522] [Info] [Logger] Logger initialized
+[2026-12-13 22:44:58.525] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 22:44:58.579] [Info] [Logger] Logger initialized
+[2026-12-13 22:44:58.579] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 22:44:58.597] [Info] [Core] Core initialized successfully
+[2026-12-13 22:44:58.606] [Info] [Core] Starting main loop
+[2026-12-13 22:49:54.494] [Info] [Logger] Logger initialized
+[2026-12-13 22:49:54.647] [Info] [Logger] Logger initialized
+[2026-12-13 22:49:54.657] [Info] [Test] Logger test message
+[2026-12-13 22:49:54.727] [Info] [Logger] Logger initialized
+[2026-12-13 22:49:54.727] [Info] [GameDetection] Game detection initialized
+[2026-12-13 22:49:54.746] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 22:49:56.393] [Info] [Logger] Logger initialized
+[2026-12-13 22:49:56.393] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 22:49:57.646] [Info] [Logger] Logger initialized
+[2026-12-13 22:49:57.646] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 22:49:57.659] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 22:49:57.700] [Info] [Logger] Logger initialized
+[2026-12-13 22:49:57.700] [Info] [Core] Starting Gaming Performance v1.2.0
+[2026-12-13 22:49:57.716] [Info] [Core] PowerShell Version: 5.1.19041.6456
+[2026-12-13 22:49:57.720] [Info] [Core] OS: 10.0.19045.0
+[2026-12-13 22:49:57.814] [Info] [Logger] Logger initialized
+[2026-12-13 22:49:57.818] [Info] [GameDetection] Game detection initialized
+[2026-12-13 22:49:57.818] [Info] [GameDetection] Pre-game optimization enabled for all games
+[2026-12-13 22:49:58.893] [Info] [Logger] Logger initialized
+[2026-12-13 22:49:58.911] [Info] [Monitoring] System monitoring initialized
+[2026-12-13 22:49:58.969] [Info] [Logger] Logger initialized
+[2026-12-13 22:49:58.973] [Info] [Optimizer] Optimizer initialized
+[2026-12-13 22:49:58.977] [Info] [Optimizer] Pre-game optimization enabled
+[2026-12-13 22:49:59.048] [Info] [Logger] Logger initialized
+[2026-12-13 22:49:59.048] [Info] [ProcessManager] Process manager initialized
+[2026-12-13 22:49:59.127] [Info] [Logger] Logger initialized
+[2026-12-13 22:49:59.133] [Info] [NetworkOptimizer] Network optimizer initialized
+[2026-12-13 22:49:59.133] [Info] [Core] Core initialized successfully
+[2026-12-13 22:49:59.145] [Info] [Core] Shutting down Gaming Performance
+[2026-12-13 22:49:59.149] [Info] [GameDetection] Game detection cleaned up
+[2026-12-13 22:49:59.149] [Info] [Monitoring] Monitoring cleaned up
+[2026-12-13 22:49:59.157] [Info] [Optimizer] Optimizer cleaned up
+[2026-12-13 22:49:59.157] [Info] [ProcessManager] Process manager cleaned up
+[2026-12-13 22:49:59.164] [Info] [NetworkOptimizer] NetworkOptimizer: Gaming Mode ended - restoring network settings
+[2026-12-13 22:49:59.286] [Info] [NetworkOptimizer] TCP/IP settings restored
+[2026-12-13 22:49:59.301] [Info] [NetworkOptimizer] Network adapter settings restored
+[2026-12-13 22:49:59.766] [Info] [NetworkOptimizer] QoS/DSCP policies removed
+[2026-12-13 22:49:59.766] [Info] [NetworkOptimizer] Network settings restored
+[2026-12-13 22:49:59.766] [Info] [NetworkOptimizer] Network optimizer cleaned up
+[2026-12-13 22:49:59.782] [Info] [Core] Uptime: 00:00:05.2505509
+[2026-12-13 22:49:59.782] [Info] [Core] Shutdown complete
